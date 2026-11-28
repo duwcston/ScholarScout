@@ -76,7 +76,7 @@ function SignIn() {
     setState("sending");
     const { error } = await db.auth.signInWithOtp({
       email,
-      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/?admin=1` },
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}${window.location.pathname}?admin=1` },
     });
     setState(error ? "error" : "sent");
   };

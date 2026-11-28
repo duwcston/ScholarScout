@@ -5,13 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ScholarScout | Scholarship search</title>
     <meta name="description" content="Search and filter open and upcoming scholarships by country, major and degree level." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script src="./theme-init.js"></script>
   </head>
-  <script>
-    try {
-      var t = localStorage.getItem("scholarscout.theme");
-      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
