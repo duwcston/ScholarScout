@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = watch known pages. seed = ask the model for scholarships per country and verify each on its own page"
+        description: "check = watch known pages. seed = ask the model for scholarships per country and verify each on its own page. registry = read the official pages in scripts/source-registry.json"
         type: choice
-        options: [check, seed]
+        options: [check, seed, registry]
         default: check
       countries:
         description: "Seed only: comma-separated countries (empty = all)"
@@ -46,6 +46,7 @@ jobs:
         run: |
           args=()
           [ "$MODE" = "seed" ] && args+=(--seed)
+          [ "$MODE" = "registry" ] && args+=(--registry)
           [ -n "$COUNTRIES" ] && args+=(--countries "$COUNTRIES")
           [ "$DRY" = "true" ] && args+=(--dry)
           node scripts/crawl.mjs "${args[@]}"

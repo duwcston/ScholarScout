@@ -1,0 +1,13 @@
+[
+  { "id": "taiwan-scholarship", "name": "Taiwan Scholarship (MOE)", "provider": "Ministry of Education, Taiwan", "country": "Taiwan", "type": "page", "urls": ["https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7"], "levels": ["Master", "PhD"] },
+  { "id": "taiwan-icdf", "name": "TaiwanICDF International Higher Education Scholarship", "provider": "TaiwanICDF", "country": "Taiwan", "type": "page", "urls": ["https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31562&mp=2"], "levels": ["Master", "PhD"] },
+  { "id": "stipendium-hungaricum", "name": "Stipendium Hungaricum", "provider": "Tempus Public Foundation", "country": "Hungary", "type": "page", "urls": ["https://stipendiumhungaricum.hu/apply/"], "levels": ["Master", "PhD"] },
+  { "id": "ireland-goi-ies", "name": "Government of Ireland International Education Scholarships", "provider": "Higher Education Authority", "country": "Ireland", "type": "page", "urls": ["https://hea.ie/policy/internationalisation/goi-ies/"], "levels": ["Master", "PhD"] },
+  { "id": "vliruos-belgium", "name": "ICP Connect Scholarships", "provider": "VLIR-UOS", "country": "Belgium", "type": "page", "urls": ["https://www.vliruos.be/get-funded/study-scholarships"], "levels": ["Master"] },
+  { "id": "manaaki-nz", "name": "Manaaki New Zealand Scholarships", "provider": "New Zealand Ministry of Foreign Affairs and Trade", "country": "New Zealand", "type": "page", "urls": ["https://www.nzscholarships.govt.nz/types-of-manaaki-scholarships/"], "levels": ["Master", "PhD"] },
+
+  { "id": "erasmus-mundus-catalogue", "name": "Erasmus Mundus Joint Masters Catalogue", "provider": "EACEA", "country": "Multiple countries", "type": "database", "urls": ["https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"], "levels": ["Master"] },
+  { "id": "studyinnl-finances", "name": "Study in NL: scholarships and finances", "provider": "Nuffic", "country": "Netherlands", "type": "database", "urls": ["https://www.studyinnl.org/finances"], "levels": ["Master", "PhD"] },
+  { "id": "campus-france-campusbourses", "name": "CampusBourses", "provider": "Campus France", "country": "France", "type": "database", "urls": ["https://campusbourses.campusfrance.org"], "levels": ["Master", "PhD"] },
+  { "id": "vn-moet-hiep-dinh", "name": "Vietnam MOET: government-to-government scholarship announcements", "provider": "Vietnam Ministry of Education and Training", "country": "Multiple countries", "type": "database", "urls": ["https://moet.gov.vn/van-ban/van-ban-chi-dao-dieu-hanh"], "levels": ["Master", "PhD"], "eligibleFor": "Vietnam" }
+]

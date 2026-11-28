@@ -9,17 +9,29 @@ export function mainText(html) {
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, decodeEntity)
     .replace(/\s+/g, " ")
     .trim();
 }
 
+const NAMED_ENTITIES = {
+  nbsp: " ", amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”",
+  ndash: "–", mdash: "—", hellip: "…", copy: "©", euro: "€", middot: "·", bull: "•",
+};
+
+/** One HTML entity as the character it stands for. An entity this does not know is left as written. */
+function decodeEntity(whole, body) {
+  if (body[0] === "#") {
+    const code = body[1].toLowerCase() === "x" ? Number.parseInt(body.slice(2), 16) : Number.parseInt(body.slice(1), 10);
+    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+  }
+  return NAMED_ENTITIES[body.toLowerCase()] ?? whole;
+}
+
 export const hashOf = (text) => createHash("sha256").update(text.toLowerCase()).digest("hex");
 
-const squash = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+// Curly and straight quotes are the same text: models often straighten them when they quote.
+const squash = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 
 /** A quote counts as evidence only when it really appears in the page text. */
 export function quoteInPage(quote, pageText) {
@@ -190,6 +202,24 @@ export const FIELD_CATEGORIES = [
  * existing: [{name, apply_url}] of scholarships already in the database or already queued.
  * onReject(candidate, reason) is called for every candidate that is dropped.
  */
+/**
+ * Sites that list other people's scholarships or sell student leads. Every scholarship must link to the official page,
+ * so a candidate whose link points here is never queued, however it was found.
+ */
+export const AGGREGATOR_HOSTS = [
+  "scholars4dev.com", "scholarshipportal.com", "mastersportal.com", "bachelorsportal.com", "phdportal.com", "shortcoursesportal.com",
+  "educations.com", "studyportals.com", "scholarship-positions.com", "scholarshipdb.net", "opportunitiesforafricans.com", "afterschoolafrica.com",
+];
+
+export function isAggregatorUrl(u) {
+  try {
+    const host = new URL(u).hostname.toLowerCase().replace(/^www\./, "");
+    return AGGREGATOR_HOSTS.some((h) => host === h || host.endsWith("." + h));
+  } catch {
+    return false;
+  }
+}
+
 export function validateCandidates(raw, { pageText, links, existing = [], sourceCountry = null, onReject = () => {} }) {
   if (!Array.isArray(raw)) return [];
   const corpus = squash(pageText + " " + links.map((l) => l.text).join(" "));
@@ -209,6 +239,7 @@ export function validateCandidates(raw, { pageText, links, existing = [], source
     const reason =
       name.length < 4 || name.length > 140 ? "bad name length"
       : !url || !String(c.apply_url).toLowerCase().startsWith("https://") ? "no https apply URL"
+      : isAggregatorUrl(c.apply_url) ? "link points to an aggregator, not the official page"
       : levels.length === 0 ? "not master's or PhD"
       : !linkSet.has(url) ? "URL is not a link on the page"
       : quote.trim().length < 4 || !corpus.includes(squash(quote)) ? "name quote not on the page"
@@ -276,6 +307,7 @@ export function nameOnPage(name, pageText) {
  * It needs the page to name the scholarship and to state a master's or PhD level, with quotes.
  */
 export function validatePageCandidate(raw, { name, url, pageText, existing = [], country = null }) {
+  if (isAggregatorUrl(url)) return { reason: "link points to an aggregator, not the official page" };
   if (!raw || raw.is_scholarship !== true) return { reason: "page is not a scholarship" };
   const nameQuote = nameOnPage(name, pageText);
   if (!nameQuote) return { reason: "page does not name it" };
