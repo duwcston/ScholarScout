@@ -304,3 +304,16 @@ footer .textbtn, footer .note { margin-top: 12px; display: inline-flex; }
 .basis-link { display: block; margin-top: 4px; font: 700 12px var(--narrow); letter-spacing: .08em; text-transform: uppercase; color: var(--stamp); text-underline-offset: 3px; }
 .muted-note { color: var(--muted); }
 .compare tbody th:first-child { position: sticky; left: 0; background: var(--ground); z-index: 1; }
+
+/* Admin editors */
+.editor { display: grid; gap: 14px; padding: 16px; border: 2px solid var(--rule); background: var(--field); margin-top: 8px; }
+.edit-field { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.edit-field input[type="text"], .edit-field input[type="url"], .edit-field input[type="date"], .edit-field input[type="number"], .edit-field select, .edit-field textarea {
+  width: 100%; padding: 8px; border: 2px solid var(--rule); background: var(--ground); color: var(--ink); font: 15px var(--typed); border-radius: 0;
+}
+.edit-checks { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.edit-checks .lbl { padding: 0; flex-basis: 100%; }
+.edit-checks .note { flex-basis: 100%; }
+.edit-cycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 12px; border: 1px solid var(--rule-soft); margin: 0; }
+.edit-cycle:disabled { opacity: .5; }
+.editor .problems { margin: 0; padding: 8px 8px 8px 24px; border: 2px solid var(--warn); }

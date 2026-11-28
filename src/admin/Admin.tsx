@@ -3,27 +3,11 @@ import type { Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { DateCells } from "../components/DateCells";
 import { db } from "../lib/api";
-import { slugify } from "../lib/slug";
+import { applyOne, proposalName } from "./apply";
+import { ProposalEditor } from "./ProposalEditor";
+import { ReportEditor } from "./ReportEditor";
 import { runAll } from "./runAll";
-
-interface Pending {
-  id: string;
-  scholarship_id: string;
-  reason: string;
-  created_at: string;
-  confidence: Record<string, number>;
-  payload: {
-    kind?: "cycle" | "new_scholarship";
-    intake_year?: number; deadline?: string; opens_on?: string; majors?: string[];
-    name?: string; provider?: string; host_country?: string; levels?: string[]; fields?: string[]; funding?: "full" | "partial";
-    description?: string; apply_url?: string;
-    evidence_quotes?: Record<string, string>; source_url?: string;
-  };
-  scholarships: { name: string; apply_url: string } | null;
-}
-interface Report { id: string; message: string; created_at: string; scholarships: { name: string } | null }
-interface Suggestion { id: string; url: string; note: string | null; created_at: string }
-interface Source { id: string; label: string; url: string; health: string; fail_count: number }
+import type { Pending, Report, Source, Suggestion } from "./types";
 
 export function Admin() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -93,65 +77,6 @@ function SignIn() {
   );
 }
 
-type Res = { error: { message: string } | null };
-const firstError = (rs: Res[]) => rs.find((r) => r.error)?.error?.message ?? null;
-const proposalName = (p: Pending) => (p.payload.kind === "new_scholarship" ? p.payload.name : p.scholarships?.name) ?? "Unknown scholarship";
-
-/** Publishes a new scholarship and adds its page to the crawler's sources. Returns an error message or null. */
-async function applyNew(p: Pending): Promise<string | null> {
-  const pl = p.payload;
-  if (!pl.name || !pl.apply_url || !pl.levels?.length) return "missing a name, link or level";
-  const base = slugify(pl.name);
-  let created: { id: string } | null = null;
-  for (let n = 1; n <= 5 && !created; n++) {
-    const { data, error } = await db
-      .from("scholarships")
-      .insert({
-        slug: n === 1 ? base : `${base}-${n}`, name: pl.name, provider: pl.provider ?? "Not stated", host_country: pl.host_country ?? "Not stated",
-        levels: pl.levels, fields: pl.fields?.length ? pl.fields : ["All"], funding: pl.funding ?? "partial", description: pl.description ?? "",
-        apply_url: pl.apply_url, published: true,
-      })
-      .select("id")
-      .single();
-    if (error && error.code !== "23505") return error.message;
-    if (!error) created = data;
-  }
-  if (!created) return "could not find a free slug";
-  const src = await db.from("sources").upsert({ url: pl.apply_url, label: pl.name, country: pl.host_country ?? null }, { onConflict: "url" }).select("id").single();
-  if (src.error) return src.error.message;
-  return firstError([
-    await db.from("scholarships").update({ source_id: src.data.id }).eq("id", created.id),
-    await db.from("pending_changes").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("id", p.id),
-  ]);
-}
-
-/** Writes a confirmed cycle and/or majors, marks the scholarship verified. Returns an error message or null. */
-async function applyCycle(p: Pending): Promise<string | null> {
-  const pl = p.payload;
-  const now = new Date().toISOString();
-  const work: PromiseLike<Res>[] = [];
-  if (pl.deadline && pl.intake_year) {
-    work.push(
-      db.from("cycles").upsert(
-        {
-          scholarship_id: p.scholarship_id,
-          intake_year: pl.intake_year,
-          deadline: pl.deadline,
-          ...(pl.opens_on ? { opens_on: pl.opens_on } : {}),
-          basis: "confirmed",
-          evidence: pl.evidence_quotes?.deadline ?? null,
-        },
-        { onConflict: "scholarship_id,intake_year" },
-      ),
-    );
-  }
-  work.push(db.from("scholarships").update({ last_verified_at: now, ...(pl.majors?.length ? { majors: pl.majors } : {}) }).eq("id", p.scholarship_id));
-  work.push(db.from("pending_changes").update({ status: "approved", reviewed_at: now }).eq("id", p.id));
-  return firstError(await Promise.all(work));
-}
-
-const applyOne = (p: Pending) => (p.payload.kind === "new_scholarship" ? applyNew(p) : applyCycle(p));
-
 function Queues() {
   const [pending, setPending] = useState<Pending[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
@@ -161,11 +86,14 @@ function Queues() {
   const [confirmAll, setConfirmAll] = useState(false);
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState<string | null>(null);
+  const [editingProposal, setEditingProposal] = useState<string | null>(null);
+  const [editingReport, setEditingReport] = useState<string | null>(null);
+  const [dismissing, setDismissing] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const [p, r, s, src] = await Promise.all([
       db.from("pending_changes").select("*, scholarships(name, apply_url)").eq("status", "pending").order("created_at"),
-      db.from("reports").select("id, message, created_at, scholarships(name)").eq("resolved", false).order("created_at"),
+      db.from("reports").select("id, scholarship_id, message, created_at, scholarships(name)").eq("resolved", false).order("created_at"),
       db.from("suggestions").select("*").eq("status", "new").order("created_at"),
       db.from("sources").select("id, label, url, health, fail_count").neq("health", "ok"),
     ]);
@@ -189,6 +117,20 @@ function Queues() {
     const err = await applyOne(p);
     if (err) setError(`${proposalName(p)}: ${err}`);
     else await load();
+  };
+
+  /** Saves an admin's edit of a proposal, and publishes it too when asked. Returns an error message or null. */
+  const saveProposal = async (p: Pending, payload: Pending["payload"], publish: boolean) => {
+    const saved = await db.from("pending_changes").update({ payload }).eq("id", p.id);
+    if (saved.error) return saved.error.message;
+    if (publish) {
+      const err = await applyOne({ ...p, payload });
+      if (err) return `Your edits are saved, but publishing failed: ${err}`;
+    }
+    setEditingProposal(null);
+    setSummary(publish ? `Published ${proposalName({ ...p, payload })} with your edits.` : `Saved your edits to ${proposalName({ ...p, payload })}. It is still waiting for review.`);
+    await load();
+    return null;
   };
 
   const approveAll = async () => {
@@ -252,14 +194,22 @@ function Queues() {
               ))}
             </blockquote>
           )}
+          {p.payload.edited_fields && p.payload.edited_fields.length > 0 && (
+            <p className="note">Edited by an admin: {p.payload.edited_fields.join(", ")}. The crawler's original values are kept for audit.</p>
+          )}
           <p className="note">
             {p.reason}. Confidence {Object.entries(p.confidence).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(", ")}.{" "}
             {p.payload.source_url && <a href={safeUrl(p.payload.source_url)} target="_blank" rel="noopener noreferrer">Open the source page</a>}
           </p>
+          {editingProposal === p.id ? (
+            <ProposalEditor p={p} onSave={(payload, publish) => saveProposal(p, payload, publish)} onCancel={() => setEditingProposal(null)} />
+          ) : (
           <div className="actions-row">
             <button className="btn primary" onClick={() => approve(p)}>Approve and publish</button>
+            <button className="btn" onClick={() => setEditingProposal(p.id)}>Edit first</button>
             <button className="btn" onClick={() => run([db.from("pending_changes").update({ status: "rejected", reviewed_at: new Date().toISOString() }).eq("id", p.id)])}>Reject</button>
           </div>
+          )}
         </article>
       ))}
 
@@ -269,9 +219,30 @@ function Queues() {
         <article key={r.id} className="queue-item">
           <strong>{r.scholarships?.name}</strong>
           <p>{r.message}</p>
-          <div className="actions-row">
-            <button className="btn" onClick={() => run([db.from("reports").update({ resolved: true }).eq("id", r.id)])}>Mark resolved</button>
-          </div>
+          {editingReport === r.id ? (
+            <ReportEditor
+              report={r}
+              others={reports.filter((o) => o.scholarship_id === r.scholarship_id && o.id !== r.id)}
+              onCancel={() => setEditingReport(null)}
+              onDone={async () => {
+                setEditingReport(null);
+                setSummary(`Updated and republished ${r.scholarships?.name ?? "the scholarship"}, and resolved the report.`);
+                await load();
+              }}
+            />
+          ) : (
+            <div className="actions-row">
+              <button className="btn primary" onClick={() => { setSummary(null); setEditingReport(r.id); }}>Edit and republish</button>
+              {dismissing === r.id ? (
+                <>
+                  <button className="btn" onClick={() => { setDismissing(null); void run([db.from("reports").update({ resolved: true }).eq("id", r.id)]); }}>Yes, the listing is correct. Dismiss</button>
+                  <button className="btn" onClick={() => setDismissing(null)}>Keep open</button>
+                </>
+              ) : (
+                <button className="btn" onClick={() => setDismissing(r.id)}>Dismiss, nothing to change</button>
+              )}
+            </div>
+          )}
         </article>
       ))}
 

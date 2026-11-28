@@ -63,6 +63,8 @@ try {
   check("is not listed as an admin", !ownRow.error && ownRow.data.length === 0);
   for (const table of ["pending_changes", "reports", "suggestions", "sources"]) check(`cannot read ${table}`, blocked(await plain.client.from(table).select("*")));
   check("cannot write cycles", blocked(await plain.client.from("cycles").insert({ scholarship_id: target.id, intake_year: 2099, deadline: "2099-01-01" }).select()));
+  check("cannot edit a scholarship", blocked(await plain.client.from("scholarships").update({ name: "defaced" }).eq("id", target.id).select()));
+  check("cannot edit a proposal", blocked(await plain.client.from("pending_changes").update({ payload: { kind: "cycle" } }).eq("reason", "e2e").select()));
   check("cannot make themselves an admin", !!(await plain.client.from("admins").insert({ user_id: plain.id })).error);
 
   console.log("-- Admin");
@@ -98,6 +100,26 @@ try {
   const src = await admin.client.from("sources").upsert({ url: `https://e2e.example/award-${stamp}`, label: "E2E", country: "Nowhere" }, { onConflict: "url" }).select("id").single();
   check("can add a source for it", !src.error, src.error?.message);
   if (src.data) created.sources.push(src.data.id);
+
+  // Editing before approving, and editing from a report: what the admin editors rely on.
+  const edited = { kind: "cycle", intake_year: 2098, deadline: "2098-06-06", crawler_original: { kind: "cycle", intake_year: 2098, deadline: "2098-05-05" }, edited_fields: ["deadline"] };
+  const editP = await admin.client.from("pending_changes").update({ payload: edited }).eq("id", cyc.data.id).select("payload").single();
+  check("can edit a proposal and keep the crawler's original for audit", !editP.error && editP.data.payload.deadline === "2098-06-06" && editP.data.payload.crawler_original.deadline === "2098-05-05", editP.error?.message);
+  const stillPending = await admin.client.from("pending_changes").select("status").eq("id", cyc.data.id).single();
+  check("an edited proposal stays pending until approved", stillPending.data?.status === "pending");
+
+  const fixCycle = await admin.client.from("cycles").insert({ scholarship_id: ins.data.id, intake_year: 2097, opens_on: "2097-01-01", deadline: "2097-03-01", basis: "estimated" }).select("id").single();
+  check("can add a cycle to a scholarship", !fixCycle.error, fixCycle.error?.message);
+  const fixed = await admin.client.from("cycles").update({ deadline: "2097-03-15", basis: "confirmed", evidence: "Set by an admin after a report" }).eq("id", fixCycle.data.id).select();
+  check("can correct a cycle by id and confirm it", !fixed.error && fixed.data[0].deadline === "2097-03-15" && fixed.data[0].basis === "confirmed", fixed.error?.message);
+  const fixS = await admin.client.from("scholarships").update({ description: "Edited from a report.", majors: ["Law"], coverage: ["Tuition"], date_note: null, published: false }).eq("id", ins.data.id).select();
+  check("can edit a scholarship and take it offline", !fixS.error && fixS.data.length === 1, fixS.error?.message);
+  const offlineView = await visitor.from("scholarships").select("id").eq("id", ins.data.id);
+  check("an offline scholarship disappears for visitors", offlineView.data?.length === 0);
+  const back = await admin.client.from("scholarships").update({ published: true, last_verified_at: new Date().toISOString() }).eq("id", ins.data.id).select();
+  const seenAgain = await visitor.from("scholarships").select("description").eq("id", ins.data.id);
+  check("republishing shows the edit to visitors", !back.error && seenAgain.data?.[0]?.description === "Edited from a report.");
+  check("can remove a wrong cycle", (await admin.client.from("cycles").delete().eq("id", fixCycle.data.id).select()).data?.length === 1);
   const done = await admin.client.from("pending_changes").update({ status: "approved", reviewed_at: new Date().toISOString() }).in("id", created.pending).select();
   check("can mark proposals approved", !done.error && done.data.length === 2);
 
