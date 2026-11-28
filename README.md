@@ -61,8 +61,8 @@ Two workflows run in GitHub Actions. Their names start with the area, so the lis
 
 | Workflow | Runs | Run titles look like |
 |---|---|---|
-| **Deploy: site to GitHub Pages** | On every push to `main`, or by hand. Tests, builds and publishes the site. Never touches the database. | `Deploy: push to main`, `Deploy: manual run by <user>` |
-| **Crawler: scholarship sources** | Every Monday 03:00 UTC, or by hand with a mode (`check`, `seed`, `registry`) and an optional dry run. Queues findings for admin review. Never publishes. | `Crawler: weekly check`, `Crawler: registry run (dry run, writes nothing) by <user>` |
+| **Deploy: site to GitHub Pages** | On every push to `main`, or by hand. Tests, builds and publishes the site. Never touches the database. | `Deploy: push to main`, `Deploy: manual run` |
+| **Crawler: scholarship sources** | Every Monday 03:00 UTC, or by hand with a mode (`check`, `seed`, `registry`) and an optional dry run. Queues findings for admin review. Never publishes. | `Crawler: weekly check`, `Crawler: registry`, `Crawler: registry - dry run` |
 
 ## Deploy
 

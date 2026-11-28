@@ -6,7 +6,7 @@
 #
 # Needs repository variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (public values, not secrets).
 name: "Deploy: site to GitHub Pages"
-run-name: "Deploy: ${{ github.event_name == 'workflow_dispatch' && format('manual run by {0}', github.actor) || 'push to main' }}"
+run-name: "Deploy: ${{ github.event_name == 'workflow_dispatch' && 'manual run' || 'push to main' }}"
 
 on:
   push:
