@@ -29,10 +29,11 @@ const flag = (f) => args.includes(f);
 const dry = flag("--dry");
 const debug = flag("--debug"); // print what the model suggested and why each candidate was dropped
 const seed = flag("--seed"); // ask the model for well-known scholarships per country, then verify each on its own page
+const registry = flag("--registry"); // read each official page listed in scripts/source-registry.json and queue the ones that are new
 const countriesArg = flag("--countries") ? args[args.indexOf("--countries") + 1].split(",") : null;
 const force = flag("--force"); // re-run extraction even when the page hash is unchanged
 const only = flag("--only") ? args[args.indexOf("--only") + 1] : null;
-const doPrograms = !flag("--lists");
+const doPrograms = !flag("--lists") && !registry;
 const doLists = !flag("--programs") && !only;
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
@@ -328,6 +329,30 @@ PAGE TEXT:
 ${pageText.slice(0, 14_000)}`);
 }
 
+/**
+ * Reads one official page and queues it as a new scholarship when the page itself supports the name and a master's or PhD level.
+ * Returns true when queued. Nothing here is published: an admin approves it first.
+ */
+async function proposePage(name, country, url, existing, reason, verbose = debug) {
+  const page = await fetchPage(url);
+  if (!page.ok) {
+    if (verbose) note(`   x ${name}: page returned ${page.status || "no response"}${page.status === 403 || page.status === 412 || page.status === 0 ? " (the site refuses the crawler, check by hand)" : ""}`);
+    return false;
+  }
+  const verdict = validatePageCandidate(await readPage(name, country, page.text), { name, url, pageText: page.text, existing, country });
+  if (!verdict.candidate) {
+    if (verbose) note(`   x ${name}: ${verdict.reason}`);
+    return false;
+  }
+  const { confidence, evidence, ...facts } = verdict.candidate;
+  await queue([{
+    scholarship_id: null, source_id: null, confidence,
+    payload: { ...facts, evidence_quotes: evidence, source_url: url },
+    reason,
+  }]);
+  return true;
+}
+
 async function seedCountry(country, existing) {
   const named = await gemini(`List up to 12 well-known scholarships, fellowships or funded awards that international students can use for MASTER'S or PHD study in ${country} (government, university or foundation programmes).
 Reply with JSON only: an array of {"name": string, "official_url": the programme's own official web page, https only}.
@@ -337,24 +362,7 @@ Only include programmes you are confident exist and whose official URL you know.
   for (const n of named.slice(0, 12)) {
     if (!n?.name || typeof n.official_url !== "string" || !n.official_url.startsWith("https://")) continue;
     if (isKnown(n.name, n.official_url, existing)) continue;
-    const page = await fetchPage(n.official_url);
-    if (!page.ok) {
-      if (debug) note(`   x ${n.name}: page returned ${page.status || "no response"}`);
-      continue;
-    }
-    const verdict = validatePageCandidate(await readPage(n.name, country, page.text), {
-      name: n.name, url: n.official_url, pageText: page.text, existing, country,
-    });
-    if (!verdict.candidate) {
-      if (debug) note(`   x ${n.name}: ${verdict.reason}`);
-      continue;
-    }
-    const { confidence, evidence, ...facts } = verdict.candidate;
-    await queue([{
-      scholarship_id: null, source_id: null, confidence,
-      payload: { ...facts, evidence_quotes: evidence, source_url: n.official_url },
-      reason: "suggested by the model, verified on its own page",
-    }]);
+    if (!(await proposePage(n.name, country, n.official_url, existing, "suggested by the model, verified on its own page"))) continue;
     existing.push({ name: n.name, apply_url: n.official_url });
     queuedHere++;
     note(`   + ${n.name} (${verdict.candidate.host_country}, ${verdict.candidate.levels.join("/")}, ${verdict.candidate.funding})`);
@@ -371,6 +379,50 @@ async function runSeed() {
       await seedCountry(country, existing);
     } catch (err) {
       note(`${country}: ${err.message}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Job 4: the source registry (scripts/source-registry.json)
+//   page            one official page per programme: read it and queue it when it is new
+//   database / rss  listing pages: added to the list sources, so the normal run finds scholarships linked from them
+//   pdf_announcements are not read yet (needs PDF text extraction), so they are skipped and said so
+
+const REGISTRY_PAGE = new URL("./source-registry.json", import.meta.url);
+const loadRegistry = async () => JSON.parse(await readFile(REGISTRY_PAGE, "utf8"));
+const countryOf = (e) => (/^multiple/i.test(e.country) ? null : e.country);
+
+async function syncRegistryLists() {
+  const lists = (await loadRegistry()).filter((e) => e.type === "database" || e.type === "rss");
+  if (dry || lists.length === 0) return;
+  await must(db.from("sources").upsert(lists.map((e) => ({ url: e.urls[0], label: e.name, country: countryOf(e), kind: "university_list" })), { onConflict: "url", ignoreDuplicates: true }));
+}
+
+async function runRegistry() {
+  const known = await must(db.from("scholarships").select("name, apply_url"));
+  const queued = await must(db.from("pending_changes").select("payload").eq("status", "pending").is("scholarship_id", null));
+  const existing = [...known, ...queued.map((q) => ({ name: q.payload.name, apply_url: q.payload.apply_url }))];
+  for (const e of await loadRegistry()) {
+    if (e.type === "pdf_announcements") {
+      note(`${e.name}: announcements are PDFs, which the crawler cannot read yet. Skipped.`);
+      continue;
+    }
+    if (e.type !== "page") continue;
+    if (isKnown(e.name, e.urls[0], existing)) {
+      note(`${e.name}: already in the catalogue`);
+      continue;
+    }
+    for (const url of e.urls) {
+      try {
+        if (await proposePage(e.name, countryOf(e) ?? "Not stated", url, existing, "listed in the source registry, verified on its own page", true)) {
+          existing.push({ name: e.name, apply_url: url });
+          note(`   + ${e.name} queued for review (${url})`);
+          break;
+        }
+      } catch (err) {
+        note(`   x ${e.name}: ${err.message}`);
+      }
     }
   }
 }
@@ -415,6 +467,19 @@ async function checkSource(source) {
 }
 
 await syncSources();
+await syncRegistryLists();
+
+if (registry) {
+  if (!GEMINI_API_KEY) {
+    console.error("The registry run needs GEMINI_API_KEY.");
+    process.exit(1);
+  }
+  await runRegistry();
+  await closeBrowser();
+  console.log(`${dry ? "[dry run] " : ""}Registry run finished with ${activeModel}.`);
+  console.log(report.join("\n"));
+  process.exit(0);
+}
 
 if (seed) {
   if (!GEMINI_API_KEY) {
