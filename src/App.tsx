@@ -7,10 +7,12 @@ import { Pager } from "./components/Pager";
 import { ResultsTable } from "./components/ResultsTable";
 import { SuggestForm } from "./components/SuggestForm";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { isMonthOnly } from "./lib/dates";
 import { PAGE_SIZE, fetchFacets, searchScholarships } from "./lib/api";
+import { MAX_COMPARE } from "./components/ResultsTable";
 import { EMPTY, fieldSummary, fromParams, isFiltered, toParams, type Filters, type View } from "./lib/filters";
 import { useSaved } from "./lib/saved";
-import type { Facets, SearchResult } from "./types";
+import type { Facets, Row, SearchResult } from "./types";
 
 const initial = fromParams(new URLSearchParams(window.location.search));
 
@@ -28,6 +30,12 @@ function useDebounced<T>(value: T, ms: number): T {
     return () => clearTimeout(t);
   }, [value, ms]);
   return out;
+}
+
+/** How a running-head date should look: it takes the look of the row it came from, when that row is on this page. */
+function dateLook(rows: Row[], iso: string) {
+  const row = rows.find((r) => r.st.cycle?.deadline === iso);
+  return row ? { estimated: row.st.estimated, monthOnly: isMonthOnly(row.st, row.s.dateNote) } : {};
 }
 
 function Catalogue() {
@@ -116,7 +124,7 @@ function Catalogue() {
     headRef.current?.scrollIntoView({ block: "start" });
   };
   const toggleCompare = (slug: string) =>
-    setCompare((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : c.length < 4 ? [...c, slug] : c));
+    setCompare((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : c.length < MAX_COMPARE ? [...c, slug] : c));
 
   const summary = result ? fieldSummary(filters.fields, result.total, result.openToAll) : null;
 
@@ -141,7 +149,7 @@ function Catalogue() {
           {error ? (
             <div className="state" role="alert">
               <p>Could not load scholarships: {error}</p>
-              <button className="btn" onClick={() => window.location.reload()}>
+              <button className="btn" onClick={load}>
                 Try again
               </button>
             </div>
@@ -180,16 +188,35 @@ function Catalogue() {
                 </span>
                 {result.deadlineMin && result.deadlineMax && (
                   <span className="span">
-                    Deadlines in these results: <DateCells iso={result.deadlineMin} />
+                    Deadlines in these results: <DateCells iso={result.deadlineMin} {...dateLook(result.rows, result.deadlineMin)} />
                     {result.deadlineMin !== result.deadlineMax && (
                       <>
                         <span className="to">to</span>
-                        <DateCells iso={result.deadlineMax} />
+                        <DateCells iso={result.deadlineMax} {...dateLook(result.rows, result.deadlineMax)} />
                       </>
                     )}
                   </span>
                 )}
               </div>
+              <div className="tools">
+                <label className="field sortby">
+                  <span className="lbl">Sort by</span>
+                  <select value={filters.sort} onChange={(e) => changeFilters({ ...filters, sort: e.target.value as Filters["sort"] })}>
+                    <option value="">Deadline, soonest first</option>
+                    <option value="verified">Recently checked</option>
+                    <option value="name">Name, A to Z</option>
+                  </select>
+                </label>
+                <details className="key">
+                  <summary>How to read the dates</summary>
+                  <p>
+                    <span className="date"><span aria-hidden="true"><i>1</i><i>2</i></span></span> Solid boxes: the official page states this day.{" "}
+                    <span className="date est"><span aria-hidden="true"><i>1</i><i>2</i></span></span> Dashed boxes: an estimate projected from last year's cycle.{" "}
+                    <span className="date"><span aria-hidden="true"><i className="blank">–</i><i className="blank">–</i></span></span> Empty day boxes: the page gives only the month.
+                  </p>
+                </details>
+              </div>
+              {compare.length >= MAX_COMPARE && <p className="note">You have picked {MAX_COMPARE} to compare, the most the table fits. Untick one to pick another.</p>}
               {result.rows.length === 0 ? (
                 <div className="state">
                   <p>{view === "saved" && saved.length === 0 ? "Nothing saved yet. Use the bookmark on a row to build a shortlist." : "No scholarships match these filters."}</p>

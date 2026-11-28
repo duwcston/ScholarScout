@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY, fieldSummary, fromParams, isFiltered, toParams } from "./filters";
+import { EMPTY, activeFilterCount, fieldSummary, fromParams, isFiltered, toParams } from "./filters";
 
 describe("url params", () => {
   it("round-trips filters, view, compare and page", () => {
@@ -19,6 +19,20 @@ describe("url params", () => {
     expect(parsed.compare).toHaveLength(4);
     expect(parsed.page).toBe(1);
     expect(fromParams(new URLSearchParams("page=abc")).page).toBe(1);
+  });
+});
+
+describe("sort", () => {
+  it("round-trips, leaves the default out of the address and drops unknown values", () => {
+    const state = { filters: { ...EMPTY, sort: "name" as const }, view: "all" as const, compare: [], page: 1 };
+    expect(fromParams(toParams(state))).toEqual(state);
+    expect(toParams({ ...state, filters: EMPTY }).toString()).toBe("");
+    expect(fromParams(new URLSearchParams("sort=random")).filters.sort).toBe("");
+  });
+  it("is not counted as a filter", () => {
+    expect(isFiltered({ ...EMPTY, sort: "verified" })).toBe(false);
+    expect(activeFilterCount({ ...EMPTY, sort: "verified" })).toBe(0);
+    expect(activeFilterCount({ ...EMPTY, country: "Japan", fields: ["Law"], includeAll: false })).toBe(3);
   });
 });
 

@@ -11,11 +11,13 @@ export interface Filters {
   includeAll: boolean;
   funding: "" | Scholarship["funding"];
   status: "" | StatusKind;
+  /** "" is soonest deadline first. */
+  sort: "" | "verified" | "name";
 }
 
 export type View = "all" | "saved" | "compare";
 
-export const EMPTY: Filters = { q: "", country: "", degree: "", fields: [], major: "", includeAll: true, funding: "", status: "" };
+export const EMPTY: Filters = { q: "", country: "", degree: "", fields: [], major: "", includeAll: true, funding: "", status: "", sort: "" };
 
 export interface PageState {
   filters: Filters;
@@ -38,6 +40,7 @@ export function fromParams(p: URLSearchParams): PageState {
       includeAll: p.get("named") !== "1",
       funding: pick(p.get("funding"), ["full", "partial"] as const),
       status: pick(p.get("status"), ["open", "upcoming", "expected"] as const),
+      sort: pick(p.get("sort"), ["verified", "name"] as const),
     },
     view: pick(p.get("view"), ["saved", "compare"] as const) || "all",
     compare: (p.get("compare") ?? "").split(",").filter(Boolean).slice(0, 4),
@@ -55,13 +58,18 @@ export function toParams({ filters: f, view, compare, page }: PageState): URLSea
   if (!f.includeAll) p.set("named", "1");
   if (f.funding) p.set("funding", f.funding);
   if (f.status) p.set("status", f.status);
+  if (f.sort) p.set("sort", f.sort);
   if (view !== "all") p.set("view", view);
   if (compare.length) p.set("compare", compare.join(","));
   if (page > 1) p.set("page", String(page));
   return p;
 }
 
-export const isFiltered = (f: Filters) => JSON.stringify(f) !== JSON.stringify(EMPTY);
+/** Filters the visitor has set, not counting the sort order. */
+export const activeFilterCount = (f: Filters) =>
+  [f.country, f.degree, f.major, f.funding, f.status].filter(Boolean).length + (f.fields.length ? 1 : 0) + (f.includeAll ? 0 : 1);
+
+export const isFiltered = (f: Filters) => f.q !== "" || activeFilterCount(f) > 0;
 
 /** A scholarship open to every field matches any field selection. */
 export const opensToAllFields = (s: Scholarship) => s.fields.includes("All");

@@ -8,7 +8,7 @@ Needs Node 22+ and Docker Desktop.
 
 ```
 npm install
-npx supabase start     # local Postgres with schema and 22 seed scholarships
+npx supabase start     # local Postgres with the schema and the seed scholarships
 npm run dev            # http://localhost:5173 (reads .env.development)
 npm test               # unit tests
 npm run e2e            # security, status, search and pagination checks
@@ -22,7 +22,8 @@ npm run build          # type check and production build (reads .env.production)
 A static React app reads from Supabase with the public anon key. Row-level security lets visitors read published scholarships and file reports or suggestions. Only admins can read or change anything else.
 
 - **Status** (open, opening soon, expected) is computed in the database from each scholarship's intake cycles. Estimated dates are labeled "estimate".
-- **Search** runs in the database (`search_scholarships`, `scholarship_facets`), 20 results per page. The browser has no filtering or status logic.
+- **Search** runs in the database (`search_scholarships`, `scholarship_facets`), 20 results per page, sorted by soonest deadline, recently checked or name. The browser has no filtering, sorting or status logic.
+- **Dates are drawn by how sure we are.** Solid boxes mean the official page states the day. Dashed boxes are estimates projected from last year's cycle. Empty day boxes mean the page gives only the month, so no day is shown. A scholarship with no dates says "No dates published yet" and links to its official page.
 - **State**: page, filters and comparison live in the URL. The saved list lives in localStorage.
 
 ## Keeping data current
@@ -54,9 +55,11 @@ Open `/?admin=1`, sign in with an admin email link, then review proposed changes
 3. GitHub secrets: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`. Never expose the service role key.
 4. Host `dist/` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set at build time.
 
-## Not built yet
+## What the data does not have yet
 
-- Specific majors are filled only when the crawler finds them.
-- Seeded scholarships have no dates until the crawler reads their own page.
+These are data gaps, not missing features. The site shows each one plainly instead of guessing.
+
+- **Specific majors** are filled only when the crawler finds them on a scholarship's official page, with a quote. Until then the detail row says "Not listed yet", and the field of study (a broad category) is what filters use.
+- **Seeded scholarships have no dates** until the crawler reads their own page and an admin approves the result. Many official pages state only a month, or no deadline at all, and some block bots. The crawler never fills those from memory. Check the failed sources in the admin page, and verify blocked sites by hand.
 
 See `PRODUCT.md` for audience and promises, and `DESIGN.md` for the visual system.
