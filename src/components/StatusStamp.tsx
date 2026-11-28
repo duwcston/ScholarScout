@@ -1,4 +1,3 @@
-import { monthYear } from "../lib/dates";
 import type { Status } from "../types";
 
 function label(st: Status): { text: string; tone: "open" | "soon" | "later" } {
@@ -13,7 +12,8 @@ function label(st: Status): { text: string; tone: "open" | "soon" | "later" } {
     const d = c?.opensOn ? new Date(c.opensOn).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "soon";
     return { text: `Opens ${d}`, tone: "later" };
   }
-  return { text: c ? `Expected ${monthYear(c.opensOn ?? c.deadline)}` : "Expected", tone: "later" };
+  const when = c?.opensOn ?? c?.deadline;
+  return { text: when ? `Expected ${new Date(when).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })}` : "Expected", tone: "later" };
 }
 
 /** Solid stamp: accepting applications. Dashed stamp: not accepting yet. */

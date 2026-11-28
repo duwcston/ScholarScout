@@ -78,7 +78,7 @@ body {
 .top { display: flex; align-items: center; gap: 32px; padding: 0 32px; min-height: 64px; background: var(--bar-bg); color: var(--bar-fg); border-bottom: 2px solid var(--rule); }
 .top h1 { margin: 0; font: 800 22px var(--sans); letter-spacing: .01em; }
 .search { flex: 1; max-width: 560px; padding: 10px 14px; border: 2px solid var(--cell); background: var(--field); color: var(--ink); font: 16px var(--typed); border-radius: 0; }
-.search::placeholder { color: var(--muted); }
+input::placeholder { color: var(--muted); opacity: 1; }
 .theme { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bar-fg); background: transparent; color: var(--bar-fg); font: 700 12px var(--narrow); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
 .theme:hover { background: var(--bar-fg); color: var(--bar-bg); }
 .theme svg { width: 16px; height: 16px; }
@@ -138,7 +138,7 @@ footer p { margin: 0; max-width: 70ch; }
 .basis { display: block; margin-top: 4px; font: 700 12px var(--narrow); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .basis { font-weight: 500; }
 .basis.est { color: var(--muted); font-weight: 700; }
-.basisrow { display: block; }
+.basisrow { display: block; max-width: 26ch; }
 
 /* Status stamps: solid = accepting applications, dashed = not yet */
 .stamp { display: inline-block; padding: 3px 9px; border: 2.5px solid var(--stamp); color: var(--stamp); font: 700 13px var(--narrow); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); white-space: nowrap; }
@@ -154,7 +154,7 @@ footer p { margin: 0; max-width: 70ch; }
 .results td, .results tbody th { padding: 14px 12px 14px 0; vertical-align: top; text-align: left; font-weight: 400; }
 .results tbody > tr:first-child > :first-child { padding-left: 10px; }
 .prog { min-width: 240px; }
-.name { display: block; font: 800 17px/1.25 var(--sans); }
+.name { display: block; font: 800 17px/1.3 var(--sans); }
 .sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .fields { min-width: 140px; max-width: 250px; font-size: 13px; }
 .fields.all { color: var(--muted); font-style: italic; }
@@ -191,7 +191,8 @@ footer p { margin: 0; max-width: 70ch; }
 .compare tbody th { min-width: 140px; font: 700 12px var(--narrow); letter-spacing: .1em; text-transform: uppercase; color: var(--label); }
 .compare thead th { border-bottom: 2px solid var(--rule); }
 .compare ul { margin: 0; padding-left: 16px; font-size: 15px; }
-.compare thead .iconbtn { float: right; }
+.compare thead th { position: relative; padding-right: 40px; }
+.compare thead .iconbtn { position: absolute; top: 6px; right: 6px; }
 
 /* States */
 .state { padding: 40px 0; display: grid; gap: 12px; justify-items: start; }
@@ -289,3 +290,30 @@ footer .textbtn, footer .note { margin-top: 12px; display: inline-flex; }
 .date-note { grid-column: 1 / -1; padding: 10px 12px; border: 2px solid var(--rule-soft); background: var(--field); max-width: 68ch; }
 .date-note h3 { margin: 0 0 4px; }
 .date-note p { margin: 0 0 4px; }
+
+/* Estimated dates: dashed cells. Solid cells mean the official page confirmed the day. */
+.date.est i { border-style: dashed; background: transparent; }
+.date i.blank { color: var(--muted); }
+
+/* Sort, the date key and the honest empty states */
+.tools { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin: 12px 0; }
+.sortby { min-width: 240px; margin: 0; }
+.key summary { cursor: pointer; font: 700 12px var(--narrow); letter-spacing: .1em; text-transform: uppercase; color: var(--label); }
+.key p { max-width: 62ch; margin: 8px 0 0; font-size: 14px; line-height: 1.7; }
+.key .date { vertical-align: middle; }
+.basis-link { display: block; margin-top: 4px; font: 700 12px var(--narrow); letter-spacing: .08em; text-transform: uppercase; color: var(--stamp); text-underline-offset: 3px; }
+.muted-note { color: var(--muted); }
+.compare tbody th:first-child { position: sticky; left: 0; background: var(--ground); z-index: 1; }
+
+/* Admin editors */
+.editor { display: grid; gap: 14px; padding: 16px; border: 2px solid var(--rule); background: var(--field); margin-top: 8px; }
+.edit-field { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.edit-field input[type="text"], .edit-field input[type="url"], .edit-field input[type="date"], .edit-field input[type="number"], .edit-field select, .edit-field textarea {
+  width: 100%; padding: 8px; border: 2px solid var(--rule); background: var(--ground); color: var(--ink); font: 15px var(--typed); border-radius: 0;
+}
+.edit-checks { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.edit-checks .lbl { padding: 0; flex-basis: 100%; }
+.edit-checks .note { flex-basis: 100%; }
+.edit-cycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 12px; border: 1px solid var(--rule-soft); margin: 0; }
+.edit-cycle:disabled { opacity: .5; }
+.editor .problems { margin: 0; padding: 8px 8px 8px 24px; border: 2px solid var(--warn); }

@@ -37,6 +37,8 @@ interface RowJson {
     deadline: string | null;
     estimated: boolean;
     days_left: number | null;
+    closed_on: string | null;
+    closed_estimated: boolean | null;
   };
 }
 interface SearchJson {
@@ -60,6 +62,8 @@ function toRow(r: RowJson): Row {
       cycle: st.intake_year === null ? null : { intakeYear: st.intake_year, opensOn: st.opens_on, deadline: st.deadline, basis: st.estimated ? "estimated" : "confirmed" },
       estimated: st.estimated,
       daysLeft: st.days_left,
+      closedOn: st.closed_on,
+      closedEstimated: st.closed_estimated ?? false,
     },
   };
 }
@@ -78,6 +82,7 @@ export async function searchScholarships(f: Filters, page: number, slugs: string
     p_slugs: slugs,
     p_limit: PAGE_SIZE,
     p_offset: (Math.max(page, 1) - 1) * PAGE_SIZE,
+    p_sort: f.sort || null,
   });
   if (error) throw error;
   const j = data as SearchJson;

@@ -40,6 +40,9 @@ export interface Status {
   /** True when the dates behind this status are not confirmed by the official page. */
   estimated: boolean;
   daysLeft: number | null;
+  /** For "expected" rows: when the last cycle ended, and whether that date was itself only an estimate. */
+  closedOn: string | null;
+  closedEstimated: boolean;
 }
 
 /** One row of a result page: the scholarship and where it stands today. */

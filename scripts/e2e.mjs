@@ -63,6 +63,8 @@ try {
   check("is not listed as an admin", !ownRow.error && ownRow.data.length === 0);
   for (const table of ["pending_changes", "reports", "suggestions", "sources"]) check(`cannot read ${table}`, blocked(await plain.client.from(table).select("*")));
   check("cannot write cycles", blocked(await plain.client.from("cycles").insert({ scholarship_id: target.id, intake_year: 2099, deadline: "2099-01-01" }).select()));
+  check("cannot edit a scholarship", blocked(await plain.client.from("scholarships").update({ name: "defaced" }).eq("id", target.id).select()));
+  check("cannot edit a proposal", blocked(await plain.client.from("pending_changes").update({ payload: { kind: "cycle" } }).eq("reason", "e2e").select()));
   check("cannot make themselves an admin", !!(await plain.client.from("admins").insert({ user_id: plain.id })).error);
 
   console.log("-- Admin");
@@ -98,6 +100,26 @@ try {
   const src = await admin.client.from("sources").upsert({ url: `https://e2e.example/award-${stamp}`, label: "E2E", country: "Nowhere" }, { onConflict: "url" }).select("id").single();
   check("can add a source for it", !src.error, src.error?.message);
   if (src.data) created.sources.push(src.data.id);
+
+  // Editing before approving, and editing from a report: what the admin editors rely on.
+  const edited = { kind: "cycle", intake_year: 2098, deadline: "2098-06-06", crawler_original: { kind: "cycle", intake_year: 2098, deadline: "2098-05-05" }, edited_fields: ["deadline"] };
+  const editP = await admin.client.from("pending_changes").update({ payload: edited }).eq("id", cyc.data.id).select("payload").single();
+  check("can edit a proposal and keep the crawler's original for audit", !editP.error && editP.data.payload.deadline === "2098-06-06" && editP.data.payload.crawler_original.deadline === "2098-05-05", editP.error?.message);
+  const stillPending = await admin.client.from("pending_changes").select("status").eq("id", cyc.data.id).single();
+  check("an edited proposal stays pending until approved", stillPending.data?.status === "pending");
+
+  const fixCycle = await admin.client.from("cycles").insert({ scholarship_id: ins.data.id, intake_year: 2097, opens_on: "2097-01-01", deadline: "2097-03-01", basis: "estimated" }).select("id").single();
+  check("can add a cycle to a scholarship", !fixCycle.error, fixCycle.error?.message);
+  const fixed = await admin.client.from("cycles").update({ deadline: "2097-03-15", basis: "confirmed", evidence: "Set by an admin after a report" }).eq("id", fixCycle.data.id).select();
+  check("can correct a cycle by id and confirm it", !fixed.error && fixed.data[0].deadline === "2097-03-15" && fixed.data[0].basis === "confirmed", fixed.error?.message);
+  const fixS = await admin.client.from("scholarships").update({ description: "Edited from a report.", majors: ["Law"], coverage: ["Tuition"], date_note: null, published: false }).eq("id", ins.data.id).select();
+  check("can edit a scholarship and take it offline", !fixS.error && fixS.data.length === 1, fixS.error?.message);
+  const offlineView = await visitor.from("scholarships").select("id").eq("id", ins.data.id);
+  check("an offline scholarship disappears for visitors", offlineView.data?.length === 0);
+  const back = await admin.client.from("scholarships").update({ published: true, last_verified_at: new Date().toISOString() }).eq("id", ins.data.id).select();
+  const seenAgain = await visitor.from("scholarships").select("description").eq("id", ins.data.id);
+  check("republishing shows the edit to visitors", !back.error && seenAgain.data?.[0]?.description === "Edited from a report.");
+  check("can remove a wrong cycle", (await admin.client.from("cycles").delete().eq("id", fixCycle.data.id).select()).data?.length === 1);
   const done = await admin.client.from("pending_changes").update({ status: "approved", reviewed_at: new Date().toISOString() }).in("id", created.pending).select();
   check("can mark proposals approved", !done.error && done.data.length === 2);
 
@@ -164,6 +186,19 @@ try {
   const live = by("pastthenlive")?.status;
   check("with a past and a live cycle, the live one wins", live?.kind === "open" && live.intake_year === 2081, JSON.stringify(live));
 
+  // A deadline passing is picked up on the next request, with no crawl. Looked up by slug so the totals below stay as they are.
+  const extra = [["stale", [{ intake_year: 2060, opens_on: day(-1000), deadline: day(-900), basis: "estimated" }]], ["justended", [{ intake_year: 2061, opens_on: day(-60), deadline: day(-1), basis: "confirmed" }]]];
+  const extraRows = await service.from("scholarships").insert(extra.map(([slug]) => ({ slug: `e2e-${slug}-${stamp}`, name: `E2E ${slug} ${stamp}`, provider: "e2e", host_country: "Staleland", levels: ["Master"], fields: ["All"], funding: "full", apply_url: `https://e2e.example/${slug}`, published: true }))).select("id, slug");
+  if (extraRows.error) throw extraRows.error;
+  await service.from("cycles").insert(extra.flatMap(([slug, cs]) => cs.map((c) => ({ scholarship_id: extraRows.data.find((r) => r.slug === `e2e-${slug}-${stamp}`).id, ...c }))));
+  const gone = (await visitor.rpc("search_scholarships", { p_slugs: extra.map(([slug]) => `e2e-${slug}-${stamp}`), p_limit: 10 })).data.rows;
+  const stale = gone.find((r) => r.slug === `e2e-stale-${stamp}`)?.status;
+  const justEnded = gone.find((r) => r.slug === `e2e-justended-${stamp}`)?.status;
+  check("a cycle that ended long ago is projected forward to a future date, not a past one", stale?.kind === "expected" && stale.deadline >= day(0) && stale.deadline <= day(366) && stale.estimated === true, JSON.stringify(stale));
+  check("an expired row says when it closed and whether that date was an estimate", stale?.closed_on === day(-900) && stale?.closed_estimated === true && justEnded?.closed_on === day(-1) && justEnded?.closed_estimated === false, JSON.stringify([stale, justEnded]));
+  check("a deadline that passed yesterday is no longer open", justEnded?.kind === "expected" && justEnded.days_left === null, JSON.stringify(justEnded));
+  check("rows that are open or upcoming carry no close date", by("closing")?.status.closed_on === null && by("upcoming")?.status.closed_on === null);
+
   check("totals: nine fixtures, seven open to all fields", all.total === 9 && all.open_to_all === 7, `${all.total}/${all.open_to_all}`);
   const order = all.rows.map((r) => r.status.kind);
   const rank = { open: 0, upcoming: 1, expected: 2 };
@@ -195,6 +230,11 @@ try {
   const beyond = await search({ p_limit: 4, p_offset: 100 });
   check("a page past the end is empty but keeps the total", beyond.rows.length === 0 && beyond.total === 9);
   check("a limit of 0 is raised to 1", (await search({ p_limit: 0 })).rows.length === 1);
+  const names = (await search({ p_sort: "name" })).rows.map((r) => r.name);
+  check("sort by name is A to Z", names.length === 9 && names.every((n, i) => i === 0 || names[i - 1].localeCompare(n, "en", { sensitivity: "base" }) <= 0), names.join(" | "));
+  const stamps = (await search({ p_sort: "verified" })).rows.map((r) => r.last_verified_at);
+  check("sort by recently checked puts never-checked rows last", stamps.every((s, i) => i === 0 || (stamps[i - 1] !== null && (s === null || stamps[i - 1] >= s)) || stamps[i - 1] === null && s === null));
+  check("an unknown sort falls back to the default order", JSON.stringify((await search({ p_sort: "bogus" })).rows.map((r) => r.id)) === JSON.stringify(all.rows.map((r) => r.id)));
   const bySlug = await visitor.rpc("search_scholarships", { p_slugs: [`e2e-law-${stamp}`, `e2e-upcoming-${stamp}`], p_limit: 100 });
   check("looking up by slugs returns just those", bySlug.data?.total === 2);
   const facets = (await visitor.rpc("scholarship_facets")).data;
@@ -203,7 +243,7 @@ try {
   check("an unpublished scholarship never appears in search", !draftRow.error && (await search({})).total === 8);
 } finally {
   // remove everything this run created
-  await service.from("scholarships").delete().eq("host_country", "Fixtureland");
+  await service.from("scholarships").delete().in("host_country", ["Fixtureland", "Staleland"]);
   await service.from("cycles").delete().eq("intake_year", 2098);
   if (created.scholarships.length) await service.from("scholarships").delete().in("id", created.scholarships);
   await service.from("pending_changes").delete().eq("reason", "e2e");

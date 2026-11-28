@@ -1,11 +1,13 @@
 import { safeUrl } from "../lib/safeUrl";
-import { basisLine, longDate, shortDate, verifiedLine, verifiedShort } from "../lib/dates";
+import { basisLine, isMonthOnly, longDate, NO_DATES, shortDate, verifiedLine, verifiedShort } from "../lib/dates";
 import { opensToAllFields } from "../lib/filters";
 import type { Row, Scholarship } from "../types";
 import { DateCells } from "./DateCells";
 import { BookmarkIcon, ChevronIcon, ExternalIcon } from "./icons";
 import { ReportForm } from "./ReportForm";
 import { StatusStamp } from "./StatusStamp";
+
+export const MAX_COMPARE = 4;
 
 export const fundingLabel = (s: Scholarship) => (s.funding === "full" ? "Full" : "Partial");
 
@@ -62,11 +64,18 @@ export function ResultsTable({ rows, saved, compare, expanded, onExpand, onSave,
                 {fundingLabel(s)}
               </td>
               <td data-label="Deadline" className="dl">
-                <DateCells iso={st.cycle?.deadline ?? null} />
+                <DateCells iso={st.cycle?.deadline ?? null} estimated={st.estimated} monthOnly={isMonthOnly(st, s.dateNote)} />
                 <span className="basisrow">
-                  <span className={st.estimated ? "basis est" : "basis"}>{basisLine(st)}</span>
-                  <span className="basis">{verifiedShort(s.lastVerifiedAt).text}</span>
-                  {s.dateNote && <span className="basis">Page gives the month only</span>}
+                  {st.cycle ? (
+                    <>
+                      <span className={st.estimated ? "basis est" : "basis"}>{basisLine(st, isMonthOnly(st, s.dateNote))}</span>
+                      {s.lastVerifiedAt && <span className="basis">{verifiedShort(s.lastVerifiedAt).text}</span>}
+                    </>
+                  ) : (
+                    <a className="basis-link" href={safeUrl(s.applyUrl)} target="_blank" rel="noopener noreferrer">
+                      Check the official page<span className="sr"> for {s.name}</span>
+                    </a>
+                  )}
                 </span>
               </td>
               <td data-label="Status">
@@ -77,8 +86,8 @@ export function ResultsTable({ rows, saved, compare, expanded, onExpand, onSave,
                   <BookmarkIcon filled={isSaved} />
                   <span className="sr">{isSaved ? `Remove ${s.name} from shortlist` : `Save ${s.name} to shortlist`}</span>
                 </button>
-                <label className="cmp" title="Compare">
-                  <input type="checkbox" checked={inCompare} disabled={!inCompare && compare.length >= 4} onChange={() => onCompare(s.slug)} />
+                <label className="cmp" title={!inCompare && compare.length >= MAX_COMPARE ? `You can compare up to ${MAX_COMPARE}. Remove one first.` : "Compare"}>
+                  <input type="checkbox" checked={inCompare} disabled={!inCompare && compare.length >= MAX_COMPARE} onChange={() => onCompare(s.slug)} />
                   <span>Compare</span>
                   <span className="sr"> {s.name}</span>
                 </label>
@@ -113,12 +122,10 @@ function Detail({ s, st }: Row) {
           <dt>Open to these fields</dt>
           <dd>{opensToAllFields(s) ? "All fields" : s.fields.join(", ")}</dd>
         </div>
-        {s.majors.length > 0 && (
-          <div>
-            <dt>Named majors</dt>
-            <dd>{s.majors.join(", ")}</dd>
-          </div>
-        )}
+        <div>
+          <dt>Named majors</dt>
+          <dd>{s.majors.length > 0 ? s.majors.join(", ") : <span className="muted-note">Not listed yet. Added when the official page names them.</span>}</dd>
+        </div>
         <div>
           <dt>Degree</dt>
           <dd>{s.levels.join(", ")}</dd>
@@ -134,7 +141,7 @@ function Detail({ s, st }: Row) {
         <div>
           <dt>Applications open</dt>
           <dd>
-            {c?.opensOn ? longDate(c.opensOn) : "Not stated"}
+            {c?.opensOn ? longDate(c.opensOn) : c ? "Not stated" : NO_DATES}
             {c?.opensOn && st.estimated && ", estimate"}
           </dd>
         </div>

@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS module with no type declarations
-import { compareWithStored, hashOf, mainText, nextHealth, quoteInPage, validateExtraction } from "./crawl-core.mjs";
+import { compareWithStored, hashOf, isAggregatorUrl, mainText, nextHealth, quoteInPage, validateCandidates, validateExtraction } from "./crawl-core.mjs";
 
 const NOW = Date.parse("2026-11-27");
 const page = "Applications close on 15 January 2027 at 23:59 GMT. Open to Engineering and Law graduates.";
+
+describe("mainText entities", () => {
+  it("decodes numeric and named entities so a quote copied from the page still matches it", () => {
+    const text = mainText("<p>levels 9 or 10 (master&#8217;s, PhD) &amp; fees &ndash; &#x20AC;10,000&nbsp;a year &rsquo;ok&rsquo; &unknown; &#0;</p>");
+    expect(text).toBe("levels 9 or 10 (master’s, PhD) & fees – €10,000 a year ’ok’ &unknown; &#0;");
+    expect(quoteInPage("levels 9 or 10 (master’s, PhD)", text)).toBe(true);
+    expect(quoteInPage("levels 9 or 10 (master's, PhD)", text)).toBe(true);
+  });
+});
 
 describe("mainText", () => {
   it("drops scripts, chrome and tags and collapses whitespace", () => {
@@ -270,5 +279,24 @@ describe("month-only dates", () => {
     expect(differs.text).toContain("different month");
     expect(monthNoteText("2027-09", []).text).toContain("do not have a date");
     expect(monthNoteText("2027-09", []).state).toBe("none");
+  });
+});
+
+describe("aggregators", () => {
+  it("recognises aggregator hosts, including subdomains, and nothing else", () => {
+    expect(isAggregatorUrl("https://www.scholars4dev.com/123/x")).toBe(true);
+    expect(isAggregatorUrl("https://www.educations.com/scholarships/a")).toBe(true);
+    expect(isAggregatorUrl("https://de.mastersportal.com/x")).toBe(true);
+    expect(isAggregatorUrl("https://www.daad.de/en/")).toBe(false);
+    expect(isAggregatorUrl("https://notscholars4dev.com/")).toBe(false);
+  });
+
+  it("never queues a listed scholarship whose link is an aggregator page", () => {
+    const links = [{ text: "Study a Master in Europe scholarship", href: "https://www.educations.com/scholarships/a-15211" }];
+    const raw = [{ name: "Study a Master in Europe scholarship", name_evidence: "Study a Master in Europe scholarship", levels: ["Master"], apply_url: links[0].href }];
+    const reasons: string[] = [];
+    const out = validateCandidates(raw, { pageText: "Study a Master in Europe scholarship", links, onReject: (_c: unknown, why: string) => reasons.push(why) });
+    expect(out).toEqual([]);
+    expect(reasons[0]).toMatch(/aggregator/);
   });
 });
