@@ -1,0 +1,757 @@
+[
+  {
+    "id": "chevening",
+    "name": "Chevening Scholarships",
+    "provider": "UK Foreign, Commonwealth & Development Office",
+    "country": "United Kingdom",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition fees",
+      "Monthly living stipend",
+      "Return airfare",
+      "Visa and travel costs"
+    ],
+    "eligibility": [
+      "Citizen of a Chevening-eligible country",
+      "Undergraduate degree",
+      "2+ years of work experience",
+      "Return home for 2 years after the award"
+    ],
+    "nationalities": "Chevening-eligible countries (160+)",
+    "duration": "1 year",
+    "opens": "2027-08-05",
+    "deadline": "2027-10-07",
+    "dateStatus": "estimated",
+    "url": "https://www.chevening.org/scholarships/",
+    "description": "UK government's global scholarship programme for future leaders, funding one-year master's degrees at any UK university.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "fulbright-foreign-student",
+    "name": "Fulbright Foreign Student Program",
+    "provider": "U.S. Department of State",
+    "country": "United States",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Living stipend",
+      "Airfare",
+      "Health insurance"
+    ],
+    "eligibility": [
+      "Apply through the Fulbright commission or U.S. embassy in your home country",
+      "Bachelor's degree",
+      "Strong English proficiency"
+    ],
+    "nationalities": "150+ countries; deadlines and rules set per country",
+    "duration": "1–2 years (master's) / up to 4 years (PhD)",
+    "opens": "2027-02-01",
+    "deadline": "2027-05-31",
+    "dateStatus": "estimated",
+    "url": "https://foreign.fulbrightonline.org/",
+    "description": "Flagship U.S. exchange scholarship for graduate study, research and teaching. Each country runs its own timeline.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "daad-epos",
+    "name": "DAAD Scholarships for Master's and PhD",
+    "provider": "German Academic Exchange Service (DAAD)",
+    "country": "Germany",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "Engineering",
+      "Natural Sciences",
+      "Social Sciences",
+      "Business & Economics",
+      "Environment & Agriculture",
+      "Medicine & Health"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Monthly stipend (€934 master / €1,300 PhD)",
+      "Health insurance",
+      "Travel allowance",
+      "German language course"
+    ],
+    "eligibility": [
+      "Bachelor's degree with strong results",
+      "Typically 2+ years professional experience (development-related programs)",
+      "Admission to a participating German university"
+    ],
+    "nationalities": "Developing and emerging countries (varies by program)",
+    "duration": "12–48 months",
+    "opens": "2027-08-01",
+    "deadline": "2027-10-31",
+    "dateStatus": "estimated",
+    "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+    "description": "Germany's largest funder of international students. Use the DAAD database to find the exact program and deadline for your field.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "erasmus-mundus",
+    "name": "Erasmus Mundus Joint Masters",
+    "provider": "European Union",
+    "country": "European Union",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Travel and installation costs",
+      "Monthly living allowance (~€1,400)"
+    ],
+    "eligibility": [
+      "Bachelor's degree",
+      "Apply directly to each consortium's program",
+      "Programme-specific language requirements"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "1–2 years, study in 2+ European countries",
+    "opens": "2026-10-01",
+    "deadline": "2027-01-15",
+    "dateStatus": "estimated",
+    "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "description": "Integrated master's programs delivered by universities in several European countries, with full EU scholarships. Deadlines differ per program.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "gates-cambridge",
+    "name": "Gates Cambridge Scholarship",
+    "provider": "Gates Cambridge Trust",
+    "country": "United Kingdom",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Full University of Cambridge fees",
+      "Maintenance allowance",
+      "Airfare",
+      "Inbound visa costs"
+    ],
+    "eligibility": [
+      "Non-UK citizen",
+      "Admission to University of Cambridge",
+      "Outstanding academic record, leadership potential, commitment to improving others' lives"
+    ],
+    "nationalities": "Any non-UK country",
+    "duration": "1–4 years",
+    "opens": "2027-09-01",
+    "deadline": "2027-12-03",
+    "dateStatus": "estimated",
+    "url": "https://www.gatescambridge.org/apply/",
+    "description": "Full-cost scholarships for outstanding applicants from outside the UK to study at the University of Cambridge.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "rhodes",
+    "name": "Rhodes Scholarship",
+    "provider": "Rhodes Trust",
+    "country": "United Kingdom",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Oxford fees",
+      "Living stipend",
+      "Airfare"
+    ],
+    "eligibility": [
+      "Citizen of an eligible constituency",
+      "Strong academic record",
+      "Leadership and service"
+    ],
+    "nationalities": "Eligible constituencies (India, South Africa, Kenya, USA, etc.)",
+    "duration": "2–3 years",
+    "opens": "2027-06-01",
+    "deadline": "2027-08-15",
+    "dateStatus": "estimated",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+    "description": "The world's oldest international scholarship, funding postgraduate study at the University of Oxford. Deadlines vary by constituency.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "commonwealth-masters",
+    "name": "Commonwealth Master's Scholarships",
+    "provider": "Commonwealth Scholarship Commission (UK)",
+    "country": "United Kingdom",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "Engineering",
+      "Natural Sciences",
+      "Social Sciences",
+      "Medicine & Health",
+      "Environment & Agriculture",
+      "Business & Economics"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Monthly stipend",
+      "Airfare",
+      "Thesis grant"
+    ],
+    "eligibility": [
+      "Citizen of a low- or middle-income Commonwealth country",
+      "First-class or upper second-class degree",
+      "Cannot afford UK study without the award"
+    ],
+    "nationalities": "Low and middle income Commonwealth countries",
+    "duration": "1 year",
+    "opens": "2026-09-15",
+    "deadline": "2026-12-15",
+    "dateStatus": "estimated",
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+    "description": "Funds students from developing Commonwealth countries for master's study in the UK, with development impact as a focus.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "australia-awards",
+    "name": "Australia Awards Scholarships",
+    "provider": "Australian Government (DFAT)",
+    "country": "Australia",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Return air travel",
+      "Living expenses contribution",
+      "Health cover"
+    ],
+    "eligibility": [
+      "Citizen of an eligible Indo-Pacific, African or Middle Eastern country",
+      "Return home after study",
+      "Meet university admission requirements"
+    ],
+    "nationalities": "Eligible developing countries",
+    "duration": "Up to 4 years",
+    "opens": "2027-02-01",
+    "deadline": "2027-04-30",
+    "dateStatus": "estimated",
+    "url": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships",
+    "description": "Long-term development scholarships for study at Australian universities. Dates vary by country."
+  },
+  {
+    "id": "mext",
+    "name": "MEXT Scholarship (Japanese Government)",
+    "provider": "Ministry of Education, Culture, Sports, Science and Technology",
+    "country": "Japan",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition exemption",
+      "Monthly allowance (¥144,000–¥145,000)",
+      "Airfare"
+    ],
+    "eligibility": [
+      "Under 35 years old",
+      "Apply via the Japanese embassy (or directly through a university)",
+      "Bachelor's degree for master's; master's for PhD"
+    ],
+    "nationalities": "Countries with Japanese diplomatic relations",
+    "duration": "2–5 years",
+    "opens": "2027-04-01",
+    "deadline": "2027-05-31",
+    "dateStatus": "estimated",
+    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/",
+    "description": "Fully funded Japanese Government scholarship for graduate students, including a Japanese-language preparatory year when needed.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "swedish-institute-sisgp",
+    "name": "Swedish Institute Scholarships for Global Professionals",
+    "provider": "Swedish Institute",
+    "country": "Sweden",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Living allowance (SEK 15,000/month)",
+      "Travel grant",
+      "Insurance"
+    ],
+    "eligibility": [
+      "Citizen of an eligible country",
+      "3,000+ hours of work experience",
+      "Leadership experience",
+      "Admitted to a Swedish master's program"
+    ],
+    "nationalities": "Eligible countries in Africa, Asia, Europe and the Americas",
+    "duration": "1–2 years",
+    "opens": "2027-01-05",
+    "deadline": "2027-02-10",
+    "dateStatus": "estimated",
+    "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "description": "Scholarships for master's studies in Sweden for professionals with leadership potential.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "gks",
+    "name": "Global Korea Scholarship (GKS)",
+    "provider": "National Institute for International Education (NIIED)",
+    "country": "South Korea",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Monthly allowance (KRW 900,000–1,000,000)",
+      "Airfare",
+      "Korean language training (1 year)",
+      "Medical insurance"
+    ],
+    "eligibility": [
+      "Under 40 years old",
+      "Bachelor's degree for master's; master's for PhD",
+      "Apply via embassy or a Korean university"
+    ],
+    "nationalities": "Worldwide (country quotas apply)",
+    "duration": "3-4 years (includes 1 year of Korean language)",
+    "opens": "2027-02-12",
+    "deadline": "2027-02-25",
+    "dateStatus": "estimated",
+    "url": "https://www.studyinkorea.go.kr/en/main.do",
+    "description": "Korean government's flagship scholarship covering a year of Korean language plus a full graduate degree.",
+    "linkOk": false,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "csc-china",
+    "name": "Chinese Government Scholarship (CSC)",
+    "provider": "China Scholarship Council",
+    "country": "China",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition waiver",
+      "Accommodation",
+      "Monthly stipend (CNY 3,000–3,500)",
+      "Medical insurance"
+    ],
+    "eligibility": [
+      "Non-Chinese citizen in good health",
+      "Bachelor's degree for master's; master's for PhD",
+      "Apply via embassy or university channel"
+    ],
+    "nationalities": "Non-Chinese citizens",
+    "duration": "2–4 years",
+    "opens": "2027-01-10",
+    "deadline": "2027-04-30",
+    "dateStatus": "estimated",
+    "url": "https://www.csc.edu.cn/laihua",
+    "description": "Full scholarship for international graduate students at Chinese universities. Application deadlines vary by channel and university.",
+    "linkOk": false,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "vanier",
+    "name": "Vanier Canada Graduate Scholarships",
+    "provider": "Government of Canada",
+    "country": "Canada",
+    "levels": [
+      "PhD"
+    ],
+    "fields": [
+      "Natural Sciences",
+      "Engineering",
+      "Medicine & Health",
+      "Social Sciences",
+      "Humanities & Arts"
+    ],
+    "funding": "Partial",
+    "coverage": [
+      "CAD 50,000 per year for 3 years"
+    ],
+    "eligibility": [
+      "Nominated by a Canadian university",
+      "Doctoral student with leadership and academic excellence",
+      "Open to Canadian and international students"
+    ],
+    "nationalities": "Canadian and international",
+    "duration": "3 years",
+    "opens": "2027-08-01",
+    "deadline": "2027-11-05",
+    "dateStatus": "estimated",
+    "url": "https://vanier.gc.ca/en/home-accueil.html",
+    "description": "Prestigious doctoral scholarship for students studying at a Canadian institution. Application is through the university's nomination process.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "knight-hennessy",
+    "name": "Knight-Hennessy Scholars",
+    "provider": "Stanford University",
+    "country": "United States",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Full tuition",
+      "Living stipend",
+      "Travel",
+      "Leadership programming"
+    ],
+    "eligibility": [
+      "Bachelor's degree earned within last 8 years",
+      "Apply to a Stanford graduate program",
+      "Demonstrated leadership"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "Up to 3 years",
+    "opens": "2027-08-01",
+    "deadline": "2027-10-09",
+    "dateStatus": "estimated",
+    "url": "https://knight-hennessy.stanford.edu/",
+    "description": "Graduate scholarship at Stanford with a cross-disciplinary leadership program, open to any Stanford graduate field.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "clarendon",
+    "name": "Clarendon Scholarships",
+    "provider": "University of Oxford",
+    "country": "United Kingdom",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition and college fees",
+      "Living expenses"
+    ],
+    "eligibility": [
+      "Apply to a graduate course at Oxford by its January deadline",
+      "Outstanding academic achievement",
+      "Considered automatically upon application"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "Course length",
+    "opens": "2026-09-15",
+    "deadline": "2027-01-20",
+    "dateStatus": "estimated",
+    "url": "https://www.ox.ac.uk/clarendon",
+    "description": "Oxford's flagship graduate scholarship, awarded to about 140 new students per year across all subjects.",
+    "linkOk": false,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "eiffel",
+    "name": "Eiffel Excellence Scholarship",
+    "provider": "Campus France / French Ministry for Europe and Foreign Affairs",
+    "country": "France",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "Engineering",
+      "Business & Economics",
+      "Law",
+      "Social Sciences",
+      "Natural Sciences"
+    ],
+    "funding": "Partial",
+    "coverage": [
+      "Monthly allowance (€1,181 master / €1,400 PhD)",
+      "Return airfare",
+      "Health insurance",
+      "Cultural activities"
+    ],
+    "eligibility": [
+      "Application submitted by a French higher-education institution",
+      "Under 30 (master's) / under 35 (PhD)",
+      "Non-French citizen"
+    ],
+    "nationalities": "Worldwide excluding France",
+    "duration": "10–36 months",
+    "opens": "2026-10-15",
+    "deadline": "2027-01-08",
+    "dateStatus": "estimated",
+    "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+    "description": "French government scholarship for international master's and PhD students, nominated by the French host institution.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "swiss-excellence",
+    "name": "Swiss Government Excellence Scholarships",
+    "provider": "Swiss Confederation (SERI)",
+    "country": "Switzerland",
+    "levels": [
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Partial",
+    "coverage": [
+      "Monthly stipend (CHF 1,920)",
+      "Tuition exemption",
+      "Health insurance",
+      "Housing allowance",
+      "Flight ticket"
+    ],
+    "eligibility": [
+      "Master's degree",
+      "Research proposal accepted by a Swiss professor",
+      "Apply via the Swiss embassy or your home country's nominating authority"
+    ],
+    "nationalities": "Eligible countries",
+    "duration": "Up to 3 years",
+    "opens": "2027-07-01",
+    "deadline": "2027-09-30",
+    "dateStatus": "estimated",
+    "url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+    "description": "Research and PhD scholarships in Switzerland for foreign researchers and artists.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "turkiye-burslari",
+    "name": "Türkiye Scholarships",
+    "provider": "Presidency for Turks Abroad and Related Communities (YTB)",
+    "country": "Türkiye",
+    "levels": [
+      "Master",
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Monthly stipend",
+      "Accommodation",
+      "Health insurance",
+      "Roundtrip airfare",
+      "Turkish language course"
+    ],
+    "eligibility": [
+      "Non-Turkish citizen",
+      "Under 30 (master's) / under 35 (PhD)",
+      "Minimum 75% in previous degree"
+    ],
+    "nationalities": "Worldwide excluding Türkiye",
+    "duration": "2–4 years + 1 year language",
+    "opens": "2027-01-10",
+    "deadline": "2027-02-20",
+    "dateStatus": "estimated",
+    "url": "https://turkiyeburslari.gov.tr/",
+    "description": "Fully funded Turkish government scholarship for international students.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "holland-scholarship",
+    "name": "Holland Scholarship",
+    "provider": "Dutch Ministry of Education and participating universities",
+    "country": "Netherlands",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Partial",
+    "coverage": [
+      "€5,000 one-time grant"
+    ],
+    "eligibility": [
+      "Non-EEA citizen",
+      "Admitted to a participating Dutch institution",
+      "Not previously studied in the Netherlands"
+    ],
+    "nationalities": "Non-EEA countries",
+    "duration": "First year",
+    "opens": "2027-01-01",
+    "deadline": "2027-05-01",
+    "dateStatus": "estimated",
+    "url": "https://www.studyinholland.nl/finances/holland-scholarship",
+    "description": "Contribution to study costs for international students at Dutch universities. Apply through your host institution.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "singa",
+    "name": "Singapore International Graduate Award (SINGA)",
+    "provider": "A*STAR, NTU, NUS, SUTD",
+    "country": "Singapore",
+    "levels": [
+      "PhD"
+    ],
+    "fields": [
+      "Natural Sciences",
+      "Engineering",
+      "Medicine & Health",
+      "Computer Science"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Monthly stipend (SGD 2,700–3,300)",
+      "Airfare grant",
+      "Settling-in allowance"
+    ],
+    "eligibility": [
+      "Strong academic record",
+      "Bachelor's or master's in science or engineering",
+      "Research potential"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "4 years",
+    "opens": null,
+    "deadline": "2026-12-01",
+    "dateStatus": "estimated",
+    "url": "https://www.a-star.edu.sg/Scholarships",
+    "description": "PhD award combining Singapore top research universities and A*STAR research institutes. Apply through the A*STAR scholarship applicant portal; deadline shown is from third-party sources, confirm on the official site.",
+    "linkOk": false,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "msca-doctoral",
+    "name": "Marie Skłodowska-Curie Doctoral Networks",
+    "provider": "European Commission",
+    "country": "European Union",
+    "levels": [
+      "PhD"
+    ],
+    "fields": [
+      "All"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Salaried employment contract",
+      "Mobility allowance",
+      "Family allowance if eligible"
+    ],
+    "eligibility": [
+      "Not yet awarded a doctorate",
+      "Must not have lived in the host country for more than 12 of the last 36 months",
+      "Apply to individual doctoral-network positions"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "3 years",
+    "opens": "2026-11-01",
+    "deadline": "2027-03-01",
+    "dateStatus": "estimated",
+    "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/",
+    "description": "Paid PhD positions across Europe within international doctoral networks. Each position lists its own deadline.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  },
+  {
+    "id": "schwarzman",
+    "name": "Schwarzman Scholars",
+    "provider": "Schwarzman Scholars, Tsinghua University",
+    "country": "China",
+    "levels": [
+      "Master"
+    ],
+    "fields": [
+      "Social Sciences",
+      "Business & Economics",
+      "Humanities & Arts"
+    ],
+    "funding": "Full",
+    "coverage": [
+      "Tuition",
+      "Room and board",
+      "Round-trip travel",
+      "Health insurance",
+      "Stipend"
+    ],
+    "eligibility": [
+      "Age 18–28",
+      "Bachelor's degree",
+      "Leadership potential",
+      "English proficiency"
+    ],
+    "nationalities": "Worldwide",
+    "duration": "1 year",
+    "opens": "2027-04-01",
+    "deadline": "2027-09-15",
+    "dateStatus": "estimated",
+    "url": "https://www.schwarzmanscholars.org/admissions/",
+    "description": "One-year master's in Global Affairs at Tsinghua University in Beijing, fully funded.",
+    "linkOk": true,
+    "lastChecked": "2026-11-27"
+  }
+]

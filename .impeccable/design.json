@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: ScholarScout",
+  "extensions": {
+    "colorMeta": {
+      "ground-paper": { "role": "neutral", "displayName": "Ground Paper", "canonical": "#e6efe8", "tonalRamp": ["#0f1612", "#17201b", "#3d4a42", "#7f9186", "#b9cbbe", "#d3e2d8", "#e6efe8", "#f6fbf7"] },
+      "field-paper": { "role": "neutral", "displayName": "Field Paper", "canonical": "#f6fbf7", "tonalRamp": ["#0f1612", "#17201b", "#3d4a42", "#7f9186", "#b9cbbe", "#d3e2d8", "#e6efe8", "#f6fbf7"] },
+      "carbon-ink": { "role": "neutral", "displayName": "Carbon Ink", "canonical": "#17201b", "tonalRamp": ["#0a0f0c", "#17201b", "#26332b", "#3d4a42", "#5f7066", "#869a8d", "#b9cbbe", "#e6efe8"] },
+      "form-orange": { "role": "secondary", "displayName": "Form Orange", "canonical": "#b83a08", "tonalRamp": ["#3d1302", "#6b2204", "#8f2e06", "#b83a08", "#d9602a", "#ff9467", "#ffc3a6", "#ffe6da"] },
+      "stamp-ultramarine": { "role": "primary", "displayName": "Stamp Ultramarine", "canonical": "#2b4a9b", "tonalRamp": ["#0e1a3d", "#162a63", "#1f3a82", "#2b4a9b", "#4d68b8", "#7d93d6", "#9db3ff", "#d4defc"] }
+    },
+    "typographyMeta": {
+      "name": { "displayName": "Programme Name", "purpose": "Scholarship name in each result row." },
+      "headline": { "displayName": "Product Name", "purpose": "Top bar title and compare heading." },
+      "body": { "displayName": "Body", "purpose": "Prose and list text." },
+      "label": { "displayName": "Form Label", "purpose": "Narrow caps field legends, column heads, stamps, buttons." },
+      "entered": { "displayName": "Typed Entry", "purpose": "Data-supplied values: dates, references, counts, filter values." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Detail chevron flip, 200ms." },
+      { "name": "skeleton-sweep", "value": "1.4s linear infinite", "purpose": "Loading rows; disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow-table", "value": "1180px" },
+      { "name": "stacked", "value": "959px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled action; inverts to ground on hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Compare</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid #17201b; background: #f6fbf7; color: #17201b; font: 700 13px 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; cursor: pointer; } .ds-btn-primary { background: #17201b; color: #f6fbf7; } .ds-btn:hover { background: #17201b; color: #e6efe8; } .ds-btn:focus-visible { outline: 3px solid #2b4a9b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Field-paper button with ink border.",
+      "html": "<button class=\"ds-btn\">Clear filters</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid #17201b; background: #f6fbf7; color: #17201b; font: 700 13px 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; cursor: pointer; } .ds-btn:hover { background: #17201b; color: #e6efe8; } .ds-btn:focus-visible { outline: 3px solid #2b4a9b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Field",
+      "kind": "input",
+      "refersTo": "field-box",
+      "description": "Labelled fieldset with orange caps legend and typed value.",
+      "html": "<fieldset class=\"ds-field\"><legend class=\"ds-lbl\">Host country</legend><select class=\"ds-sel\"><option>Germany</option></select></fieldset>",
+      "css": ".ds-field { margin: 0; padding: 6px 10px 10px; border: 2px solid #17201b; background: #f6fbf7; } .ds-lbl { padding: 0 4px; font: 700 12px 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #b83a08; } .ds-sel { display: block; width: 100%; margin-top: 2px; padding: 4px 0; border: 0; background: transparent; color: #17201b; font: 700 16px 'Courier Prime', 'Courier New', monospace; border-radius: 0; } .ds-field:focus-within { outline: 3px solid #2b4a9b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Top Bar Search",
+      "kind": "input",
+      "refersTo": "top-bar",
+      "description": "Ink top bar with product name and a paper search box.",
+      "html": "<div class=\"ds-top\"><h1>ScholarScout</h1><input class=\"ds-search\" placeholder=\"Search by major\"></div>",
+      "css": ".ds-top { display: flex; align-items: center; gap: 32px; padding: 0 32px; min-height: 64px; background: #17201b; color: #f6fbf7; } .ds-top h1 { margin: 0; font: 800 22px Archivo, system-ui, sans-serif; letter-spacing: .01em; } .ds-search { flex: 1; max-width: 560px; padding: 10px 14px; border: 2px solid transparent; background: #f6fbf7; color: #17201b; font: 16px 'Courier Prime', 'Courier New', monospace; border-radius: 0; } .ds-search:focus-visible { outline: 3px solid #9db3ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Boxed Date Cells",
+      "kind": "custom",
+      "refersTo": "date-cell",
+      "description": "Signature: each digit of DD/MM/YYYY in its own box.",
+      "html": "<time class=\"ds-date\"><i>3</i><i>1</i><u>/</u><i>0</i><i>1</i><u>/</u><i>2</i><i>0</i><i>2</i><i>7</i></time>",
+      "css": ".ds-date { display: inline-flex; align-items: center; gap: 2px; font: 700 16px 'Courier Prime', 'Courier New', monospace; font-variant-numeric: tabular-nums; } .ds-date i { display: inline-block; width: 1.25em; height: 1.7em; border: 1.5px solid #17201b; background: #f6fbf7; font-style: normal; text-align: center; line-height: 1.55; color: #17201b; } .ds-date u { text-decoration: none; padding: 0 1px; color: #3d4a42; }"
+    },
+    {
+      "name": "Status Stamps",
+      "kind": "chip",
+      "refersTo": "status-stamp",
+      "description": "Rotated outlined stamp: solid open, orange closing soon, dashed not yet.",
+      "html": "<span class=\"ds-stamp\">Open</span> <span class=\"ds-stamp ds-soon\">Closes in 12 d</span> <span class=\"ds-stamp ds-later\">Opens 3 Mar</span>",
+      "css": ".ds-stamp { display: inline-block; padding: 3px 9px; border: 2.5px solid #2b4a9b; color: #2b4a9b; font: 700 13px 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); white-space: nowrap; } .ds-soon { border-color: #b83a08; color: #b83a08; } .ds-later { border-style: dashed; border-color: #3d4a42; color: #3d4a42; }"
+    },
+    {
+      "name": "View Tab",
+      "kind": "nav",
+      "refersTo": "button-default",
+      "description": "Bordered narrow-caps tab; current view is ink-filled.",
+      "html": "<div class=\"ds-views\"><button>Results</button><button aria-current=\"page\">Shortlist</button></div>",
+      "css": ".ds-views { display: flex; gap: 8px; } .ds-views button { padding: 6px 14px; border: 2px solid #17201b; background: transparent; color: #17201b; font: 700 13px 'Archivo Narrow', 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; } .ds-views button[aria-current=\"page\"] { background: #17201b; color: #f6fbf7; } .ds-views button:focus-visible { outline: 3px solid #2b4a9b; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Visa Form Desk",
+    "overview": "ScholarScout looks like an official form you have filled in before: pale green security paper with a faint guilloche line pattern, carbon ink, form-orange field labels, ultramarine rubber stamps. Labels are small narrow capitals, entered values are typed in a typewriter face, and names and prose stay in a plain sans. Every date is a row of boxed DD/MM/YYYY cells. The dark theme is the same paper turned deep green-black, with the inks lightened.",
+    "keyCharacteristics": [
+      "Security-paper ground with a repeating radial guilloche line, fixed to the viewport.",
+      "Three voices: Archivo (names, prose), Archivo Narrow caps (labels, buttons, stamps), Courier Prime (entered values).",
+      "Zero radius everywhere; 2px ink borders for fields and buttons.",
+      "Boxed date cells and slightly rotated stamps are the signature.",
+      "Automatic light and dark via prefers-color-scheme."
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Everything that is text or structure is carbon ink; color is reserved for labels (orange) and status (blue). No third accent.", "section": "colors" },
+      { "name": "The Inverted Fill Rule", "body": "Emphasis is ink inversion (ink background, paper text), never a colored fill.", "section": "colors" },
+      { "name": "The Typed Answer Rule", "body": "Anything the data supplies (dates, references, counts, selected filter values) is set in Courier Prime; anything the form asks (labels, buttons) is Archivo Narrow caps.", "section": "typography" },
+      { "name": "The Flat Form Rule", "body": "Surfaces stay flat at rest and on hover; hierarchy comes from rule weight (1px soft, 2px ink) and ink inversion.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every date as boxed DD/MM/YYYY cells and label estimated ones with the orange basis line.",
+      "Do use Courier Prime for values the data supplies and Archivo Narrow caps for labels.",
+      "Do keep corners at 0 and rules at 1px (soft) or 2px (ink).",
+      "Do express emphasis by inverting ink and paper.",
+      "Do define any new color for both light and dark :root blocks."
+    ],
+    "donts": [
+      "Don't use shadows, rounded corners, gradients or colored card fills.",
+      "Don't introduce a third accent beside form orange and stamp ultramarine.",
+      "Don't replace the table with a card grid or style Apply as a blue pill button.",
+      "Don't mark estimated or projected dates as confirmed."
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[
+  { "url": "https://www.studyinfinland.fi/scholarships", "label": "Study in Finland: scholarships", "country": "Finland" },
+  { "url": "https://www.studyindenmark.dk/study-options/tuition-fees-and-scholarships", "label": "Study in Denmark: fees and scholarships", "country": "Denmark" },
+  { "url": "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng", "label": "EduCanada: scholarships for international students", "country": "Canada" },
+  { "url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/", "label": "DAAD: scholarships in Germany", "country": "Germany" },
+  { "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/", "label": "Study in Japan: scholarships", "country": "Japan" },
+  { "url": "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships", "label": "TUM: scholarships", "country": "Germany" },
+  { "url": "https://www.u-tokyo.ac.jp/en/prospective-students/scholarships.html", "label": "University of Tokyo: scholarships", "country": "Japan" },
+  { "url": "https://www.studyinsweden.se/scholarships/", "label": "Study in Sweden: scholarships", "country": "Sweden" },
+  { "url": "https://www.studyinholland.nl/finances/scholarships", "label": "Study in Holland: scholarships", "country": "Netherlands" }
+]

@@ -1,0 +1,13 @@
+node_modules
+dist
+.env*
+!.env.example
+!.env.crawler.example
+.impeccable/mocks
+.impeccable/questions
+.impeccable/review
+supabase/.temp
+supabase/.branches
+.claude/settings.local.json
+.impeccable/hook.cache.json
+*.log

@@ -1,0 +1,124 @@
+{
+  "title": "Choose the visual world for the search page",
+  "question": "The roll assigned the Visa Form Desk. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Visa Form Desk",
+      "kicker": "THE ROLL",
+      "lineage": "consular visa application forms and entry cards",
+      "thesis": "Every scholarship reads like a form you have filled before: numbered fields, one ink, no guessing.",
+      "palette": ["#e6f0e9", "#17201b", "#d9480f", "#2b4a9b"],
+      "materials": ["security-paper ground", "boxed character cells", "typed entries"],
+      "viewport": "Dark top bar with search, numbered filter fields on the left, and numbered result rows on the right with each deadline in boxed DD/MM/YYYY cells and a status stamp.",
+      "risk": "Forms can feel bureaucratic if the numbering and stamps are overdone.",
+      "raised": [
+        { "from": "rw-lexicon-shoulder-and-plate", "raise": "A running head names the span of deadlines in view and updates as you filter, so you always know where you are in a long list." },
+        { "from": "rw-timetable-slide-rack", "raise": "Status is a fixed-position mark with one meaning each: solid stamp for open, dashed for not yet open, so the column scans without reading." }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Year Planner",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "wall year planners and academic term calendars",
+      "thesis": "Deadlines are the product, so lay every scholarship on one shared calendar.",
+      "palette": ["#f3f6fc", "#12203a", "#ef4444", "#0f766e"],
+      "materials": ["month grid", "solid and hatched bars"],
+      "viewport": "Months across the top, one row per scholarship, a bar from open date to a red deadline tick, hatching for estimated dates.",
+      "risk": "A calendar is familiar, and with many scholarships the rows get long, so it needs a list fallback.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-boarding",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board",
+      "label": "Gate Board",
+      "verdict": "competitive",
+      "lineage": "airport departure boards and boarding passes",
+      "thesis": "Rank by closing date like departures, and keep any changed date lit until you notice it.",
+      "palette": ["#0e1116", "#e9edf3", "#ffb000", "#5ad19a"],
+      "materials": ["dark panels", "monospaced figures", "one alert colour"],
+      "viewport": "Rows ordered by closing date with a lit amber row for a changed deadline, and a boarding-pass strip for the scholarship you selected.",
+      "case": "Holds audience identification (people heading abroad know this board) but loses on clarity: dark, dense and mono-heavy reads less like a study tool.",
+      "risk": "Can look like a flight tracker rather than a scholarship tool.",
+      "html": ".impeccable/mocks/decision/challenger-boarding.html"
+    },
+    {
+      "id": "challenger-lexicon",
+      "kind": "challenger",
+      "catalogId": "rw-lexicon-shoulder-and-plate",
+      "label": "Lexicon Page",
+      "verdict": "declined",
+      "lineage": "nineteenth-century lexicon pages",
+      "palette": ["#1a1a1a", "#ece3cf", "#c8412b"],
+      "materials": ["engraving black", "bordered colour plates"],
+      "case": "Loses both axes: print-reference identity does not match students comparing deadlines, and prose measure fights a data list.",
+      "kept": "Guide words that name the span in view, used as the running head."
+    },
+    {
+      "id": "challenger-timetable",
+      "kind": "challenger",
+      "catalogId": "rw-timetable-slide-rack",
+      "label": "Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1971 pocket airline timetable",
+      "palette": ["#e0a526", "#2a3138", "#c4361d", "#2f6b4f"],
+      "materials": ["goldenrod bed", "tinted glass slides"],
+      "case": "Loses both axes: raked lateral slides and one type size hurt scanning a long list.",
+      "kept": "Status as one fixed-position mark with a single meaning."
+    },
+    {
+      "id": "challenger-transit",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-midnight-transit-diagram",
+      "label": "Transit Diagram",
+      "verdict": "declined",
+      "lineage": "metropolitan rail maps",
+      "palette": ["#0b1f3a", "#ffffff", "#e5383b", "#2f6fed"],
+      "materials": ["midnight enamel", "line inks"],
+      "case": "Loses both axes: scholarships have no route order or interchanges to draw.",
+      "kept": "Making the selected item burn brightest while the rest stays calm."
+    },
+    {
+      "id": "challenger-streaming",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-streaming-title-card-wall",
+      "label": "Title Card Wall",
+      "verdict": "declined",
+      "lineage": "streaming catalog walls",
+      "palette": ["#141414", "#e50914", "#ffffff"],
+      "materials": ["poster tiles", "focus expansion"],
+      "case": "Loses both axes: a browse wall of artwork slows comparison, and scholarships have no poster art.",
+      "kept": "Keyboard focus as a clear, single expanded state."
+    },
+    {
+      "id": "challenger-splitflap",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse",
+      "verdict": "declined",
+      "lineage": "rail concourse split-flap boards",
+      "palette": ["#111111", "#f2f2f2", "#ffb000"],
+      "materials": ["flap faces", "steel frame"],
+      "case": "Loses both axes: an instrument costume on a working screen, with flip animation that gets in the way of filtering.",
+      "kept": "Fixed-width columns that never move while rows change."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "A clean filter sidebar and result cards with a blue apply button, executed well.",
+    "palette": ["#f8fafc", "#111827", "#2563eb"],
+    "materials": ["white cards", "single blue accent"],
+    "viewport": "Filter sidebar on the left, scholarship cards with status badges and an apply button on the right.",
+    "risk": "Indistinguishable from other scholarship sites by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

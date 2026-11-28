@@ -1,0 +1,51 @@
+name: Check scholarship sources
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # every Monday 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = watch known pages. seed = ask the model for scholarships per country and verify each on its own page"
+        type: choice
+        options: [check, seed]
+        default: check
+      countries:
+        description: "Seed only: comma-separated countries (empty = all)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Report only, write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install a browser for pages that need JavaScript
+        run: npx playwright-core install --with-deps chromium
+      - name: Fetch pages and queue changes for review
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          COUNTRIES: ${{ inputs.countries }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          [ "$MODE" = "seed" ] && args+=(--seed)
+          [ -n "$COUNTRIES" ] && args+=(--countries "$COUNTRIES")
+          [ "$DRY" = "true" ] && args+=(--dry)
+          node scripts/crawl.mjs "${args[@]}"
