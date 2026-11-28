@@ -39,6 +39,9 @@ node --env-file=.env.crawler scripts/crawl.mjs --seed --countries "Germany,Japan
 - **Known pages** (weekly): hash each page, and when it changes, extract the deadline, open date and majors. Anything without a supporting quote on the page is dropped.
 - **List pages** (`scripts/list-sources.json`): find new scholarships linked from official listing pages.
 - **Seed** (`--seed`): Gemini suggests well-known scholarships, and each is kept only if its official page confirms it.
+- **Registry** (`--registry`): `scripts/source-registry.json` lists official pages to add. A `page` entry is read and queued when it is new. A `database` entry (a listing page) is added to the list sources, so the normal run finds scholarships linked from it. Entries must be official sources with a working programme page, not a homepage.
+- **Aggregators are never used.** Sites such as scholars4dev, ScholarshipPortal, Mastersportal and Educations.com collect other people's listings and sell student leads. The crawler refuses any candidate whose link points to them (`AGGREGATOR_HOSTS` in `scripts/crawl-core.mjs`), because every scholarship must link to its official page. ScholarshipPortal also blocks automated readers with a bot challenge, which the crawler does not bypass. Use these sites by hand to find names, then add the official page to the registry.
+- Not read yet: PDF announcements (needs PDF text extraction) and searchable databases that show results only after a form submit (the DAAD database).
 - JavaScript-only pages are rendered in a browser. Set `BROWSER_CHANNEL=msedge` or `chrome` locally.
 - Pages that fail three times are marked `blocked` or `dead` and show in the admin page. Some sites block bots and need a manual check.
 
