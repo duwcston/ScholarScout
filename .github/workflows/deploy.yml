@@ -1,4 +1,12 @@
-name: Deploy site
+# Deploy: publishes the website (the static React app in dist/) to GitHub Pages.
+#
+# Runs on every push to main, which in practice means a release PR from develop was merged, and on demand
+# from the Actions tab. It runs the unit tests, builds the site against the production Supabase project,
+# then publishes. It never touches the database.
+#
+# Needs repository variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (public values, not secrets).
+name: "Deploy: site to GitHub Pages"
+run-name: "Deploy: ${{ github.event_name == 'workflow_dispatch' && 'manual run' || 'push to main' }}"
 
 on:
   push:
