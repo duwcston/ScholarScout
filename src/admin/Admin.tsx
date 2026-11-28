@@ -47,7 +47,7 @@ export function Admin() {
         <h2>Admin</h2>
         <span className="admin-links">
           {session && <button className="textbtn" onClick={() => db.auth.signOut()}>Sign out</button>}
-          <a href="./" className="textbtn">Back to the site</a>
+          <a href={window.location.pathname} className="textbtn">Back to the site</a>
         </span>
       </div>
       {session === undefined ? (
