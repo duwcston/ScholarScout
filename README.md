@@ -24,6 +24,7 @@ A static React app reads from Supabase with the public anon key. Row-level secur
 - **Status** (open, opening soon, expected) is computed in the database from each scholarship's intake cycles. Estimated dates are labeled "estimate".
 - **Search** runs in the database (`search_scholarships`, `scholarship_facets`), 20 results per page, sorted by soonest deadline, recently checked or name. The browser has no filtering, sorting or status logic.
 - **Dates are drawn by how sure we are.** Solid boxes mean the official page states the day. Dashed boxes are estimates projected from last year's cycle. Empty day boxes mean the page gives only the month, so no day is shown. A scholarship with no dates says "No dates published yet" and links to its official page.
+- **When a deadline passes**, the row changes on the next page load, without waiting for the weekly crawl, because status is worked out per request. It moves to "Expected", shows "Closed 20 Nov 2026. Next date projected", and the next date is an estimate projected forward by whole years until it is in the future. It becomes confirmed only when the crawler reads the new date from the official page and an admin approves it.
 - **State**: page, filters and comparison live in the URL. The saved list lives in localStorage.
 
 ## Keeping data current

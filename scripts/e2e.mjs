@@ -164,6 +164,19 @@ try {
   const live = by("pastthenlive")?.status;
   check("with a past and a live cycle, the live one wins", live?.kind === "open" && live.intake_year === 2081, JSON.stringify(live));
 
+  // A deadline passing is picked up on the next request, with no crawl. Looked up by slug so the totals below stay as they are.
+  const extra = [["stale", [{ intake_year: 2060, opens_on: day(-1000), deadline: day(-900), basis: "estimated" }]], ["justended", [{ intake_year: 2061, opens_on: day(-60), deadline: day(-1), basis: "confirmed" }]]];
+  const extraRows = await service.from("scholarships").insert(extra.map(([slug]) => ({ slug: `e2e-${slug}-${stamp}`, name: `E2E ${slug} ${stamp}`, provider: "e2e", host_country: "Staleland", levels: ["Master"], fields: ["All"], funding: "full", apply_url: `https://e2e.example/${slug}`, published: true }))).select("id, slug");
+  if (extraRows.error) throw extraRows.error;
+  await service.from("cycles").insert(extra.flatMap(([slug, cs]) => cs.map((c) => ({ scholarship_id: extraRows.data.find((r) => r.slug === `e2e-${slug}-${stamp}`).id, ...c }))));
+  const gone = (await visitor.rpc("search_scholarships", { p_slugs: extra.map(([slug]) => `e2e-${slug}-${stamp}`), p_limit: 10 })).data.rows;
+  const stale = gone.find((r) => r.slug === `e2e-stale-${stamp}`)?.status;
+  const justEnded = gone.find((r) => r.slug === `e2e-justended-${stamp}`)?.status;
+  check("a cycle that ended long ago is projected forward to a future date, not a past one", stale?.kind === "expected" && stale.deadline >= day(0) && stale.deadline <= day(366) && stale.estimated === true, JSON.stringify(stale));
+  check("an expired row says when it closed and whether that date was an estimate", stale?.closed_on === day(-900) && stale?.closed_estimated === true && justEnded?.closed_on === day(-1) && justEnded?.closed_estimated === false, JSON.stringify([stale, justEnded]));
+  check("a deadline that passed yesterday is no longer open", justEnded?.kind === "expected" && justEnded.days_left === null, JSON.stringify(justEnded));
+  check("rows that are open or upcoming carry no close date", by("closing")?.status.closed_on === null && by("upcoming")?.status.closed_on === null);
+
   check("totals: nine fixtures, seven open to all fields", all.total === 9 && all.open_to_all === 7, `${all.total}/${all.open_to_all}`);
   const order = all.rows.map((r) => r.status.kind);
   const rank = { open: 0, upcoming: 1, expected: 2 };
@@ -208,7 +221,7 @@ try {
   check("an unpublished scholarship never appears in search", !draftRow.error && (await search({})).total === 8);
 } finally {
   // remove everything this run created
-  await service.from("scholarships").delete().eq("host_country", "Fixtureland");
+  await service.from("scholarships").delete().in("host_country", ["Fixtureland", "Staleland"]);
   await service.from("cycles").delete().eq("intake_year", 2098);
   if (created.scholarships.length) await service.from("scholarships").delete().in("id", created.scholarships);
   await service.from("pending_changes").delete().eq("reason", "e2e");
