@@ -33,7 +33,10 @@ export const isMonthOnly = (st: Status, dateNote: string | null) => st.estimated
 export function basisLine(st: Status, monthOnly = false): string {
   if (!st.cycle) return "";
   if (monthOnly) return "Month only on official page";
-  if (st.kind === "expected") return `Projected from ${st.cycle.intakeYear - 1} cycle`;
+  if (st.kind === "expected") {
+    if (!st.closedOn) return `Projected from ${st.cycle.intakeYear - 1} cycle`;
+    return `${st.closedEstimated ? "Closed about" : "Closed"} ${shortDate(st.closedOn)}. Next date projected`;
+  }
   return st.estimated ? `Estimate for ${st.cycle.intakeYear} intake` : "Confirmed on official page";
 }
 
