@@ -181,7 +181,7 @@ Square. Every control, field, date cell, stamp and button has 0 radius. Stamps a
 - Top bar search is a field-paper box with a transparent 2px border and Courier Prime 16px.
 
 ### Date Cells (signature)
-Each digit of DD/MM/YYYY sits in its own boxed cell, slashes between in muted ink, Courier Prime 700 16px (13px in the running head), tabular numerals. The accessible name is the long-form date. A missing date reads "Not yet known" in Courier Prime 400, muted.
+Each digit of DD/MM/YYYY sits in its own boxed cell, slashes between in muted ink, Courier Prime 700 16px (13px in the running head), tabular numerals. The accessible name is the long-form date. Confirmed dates have solid cell borders, estimates have dashed ones, and a month-only date leaves the day cells empty with a dash, because the page never gave a day. A missing date reads "No dates published yet" in Courier Prime 400, muted, with a link to the official page.
 
 ### Status Stamps (signature)
 Narrow caps in a 2.5px outlined box, rotated -2deg. Solid ultramarine means accepting applications; solid orange means closing within 30 days; dashed muted ink means not yet open or expected.
