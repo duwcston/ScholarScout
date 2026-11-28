@@ -78,6 +78,7 @@ export async function searchScholarships(f: Filters, page: number, slugs: string
     p_slugs: slugs,
     p_limit: PAGE_SIZE,
     p_offset: (Math.max(page, 1) - 1) * PAGE_SIZE,
+    p_sort: f.sort || null,
   });
   if (error) throw error;
   const j = data as SearchJson;

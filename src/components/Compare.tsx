@@ -1,5 +1,5 @@
 import { safeUrl } from "../lib/safeUrl";
-import { basisLine, longDate } from "../lib/dates";
+import { basisLine, isMonthOnly, longDate, NO_DATES, verifiedLine } from "../lib/dates";
 import type { Row } from "../types";
 import { fieldsText, fundingLabel } from "./ResultsTable";
 import { DateCells } from "./DateCells";
@@ -63,14 +63,16 @@ export function Compare({ rows, onRemove, onBack }: Props) {
             {line("Eligibility", (r) => list(r.s.eligibility))}
             {line("Open to applicants from", (r) => r.s.nationalities || "Not stated")}
             {line("Duration", (r) => r.s.duration || "Not stated")}
-            {line("Applications open", (r) => longDate(r.st.cycle?.opensOn))}
+            {line("Applications open", (r) => (r.st.cycle?.opensOn ? `${longDate(r.st.cycle.opensOn)}${r.st.estimated ? ", estimate" : ""}` : r.st.cycle ? "Not stated" : NO_DATES))}
             {line("Deadline", (r) => (
               <>
-                <DateCells iso={r.st.cycle?.deadline ?? null} />
-                <span className={r.st.estimated ? "basis est" : "basis"}>{basisLine(r.st)}</span>
+                <DateCells iso={r.st.cycle?.deadline ?? null} estimated={r.st.estimated} monthOnly={isMonthOnly(r.st, r.s.dateNote)} />
+                {r.st.cycle && <span className={r.st.estimated ? "basis est" : "basis"}>{basisLine(r.st, isMonthOnly(r.st, r.s.dateNote))}</span>}
               </>
             ))}
             {line("Note on the date", (r) => r.s.dateNote ?? "None")}
+            {line("Checked", (r) => verifiedLine(r.s.lastVerifiedAt).text)}
+            {line("Source", (r) => new URL(safeUrl(r.s.applyUrl), location.href).hostname.replace(/^www\./, ""))}
             {line("Status", (r) => <StatusStamp st={r.st} />)}
             {line("Apply", (r) => (
               <a className="btn primary" href={safeUrl(r.s.applyUrl)} target="_blank" rel="noopener noreferrer">

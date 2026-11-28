@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { EMPTY, isFiltered, type Filters } from "../lib/filters";
+import { EMPTY, activeFilterCount, isFiltered, type Filters } from "../lib/filters";
 import type { Facets, Level, StatusKind } from "../types";
 import { ChevronIcon } from "./icons";
 
@@ -18,7 +18,9 @@ export function FilterRail({ facets, filters, onChange }: Props) {
   return (
     <details className="rail" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>
-        Filters
+        <span>
+          Filters{activeFilterCount(filters) > 0 && ` (${activeFilterCount(filters)} set)`}
+        </span>
         <ChevronIcon />
       </summary>
       <div className="rail-body">
@@ -54,7 +56,7 @@ export function FilterRail({ facets, filters, onChange }: Props) {
         </fieldset>
         <label className="field">
           <span className="lbl">Major keyword</span>
-          <input type="search" value={filters.major} onChange={(e) => set("major", e.target.value)} placeholder="Try civil or economics" />
+          <input type="search" value={filters.major} onChange={(e) => set("major", e.target.value)} placeholder="e.g. civil, economics" />
         </label>
         <label className="field switch">
           <span className="lbl">Open to all fields</span>

@@ -23,9 +23,16 @@ export function monthYear(iso: string | null | undefined): string {
   return new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
+/** The one phrase for a scholarship whose official page has not been read for dates yet. */
+export const NO_DATES = "No dates published yet";
+
+/** Estimated, and the official page gave only a month: the day in the estimate is a placeholder, so it is never shown. */
+export const isMonthOnly = (st: Status, dateNote: string | null) => st.estimated && !!dateNote && !!st.cycle?.deadline;
+
 /** How the dates behind a status should be described under the date cells. */
-export function basisLine(st: Status): string {
-  if (!st.cycle) return "Dates not yet known";
+export function basisLine(st: Status, monthOnly = false): string {
+  if (!st.cycle) return "";
+  if (monthOnly) return "Month only on official page";
   if (st.kind === "expected") return `Projected from ${st.cycle.intakeYear - 1} cycle`;
   return st.estimated ? `Estimate for ${st.cycle.intakeYear} intake` : "Confirmed on official page";
 }

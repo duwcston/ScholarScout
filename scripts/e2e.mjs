@@ -195,6 +195,11 @@ try {
   const beyond = await search({ p_limit: 4, p_offset: 100 });
   check("a page past the end is empty but keeps the total", beyond.rows.length === 0 && beyond.total === 9);
   check("a limit of 0 is raised to 1", (await search({ p_limit: 0 })).rows.length === 1);
+  const names = (await search({ p_sort: "name" })).rows.map((r) => r.name);
+  check("sort by name is A to Z", names.length === 9 && names.every((n, i) => i === 0 || names[i - 1].localeCompare(n, "en", { sensitivity: "base" }) <= 0), names.join(" | "));
+  const stamps = (await search({ p_sort: "verified" })).rows.map((r) => r.last_verified_at);
+  check("sort by recently checked puts never-checked rows last", stamps.every((s, i) => i === 0 || (stamps[i - 1] !== null && (s === null || stamps[i - 1] >= s)) || stamps[i - 1] === null && s === null));
+  check("an unknown sort falls back to the default order", JSON.stringify((await search({ p_sort: "bogus" })).rows.map((r) => r.id)) === JSON.stringify(all.rows.map((r) => r.id)));
   const bySlug = await visitor.rpc("search_scholarships", { p_slugs: [`e2e-law-${stamp}`, `e2e-upcoming-${stamp}`], p_limit: 100 });
   check("looking up by slugs returns just those", bySlug.data?.total === 2);
   const facets = (await visitor.rpc("scholarship_facets")).data;
