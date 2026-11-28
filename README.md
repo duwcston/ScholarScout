@@ -55,6 +55,15 @@ Open `/?admin=1`, sign in with an admin email link, then review proposed changes
 - **Proposed changes**: press **Edit first** to correct anything the crawler got wrong (name, provider, country, degree, fields, funding, description and link for a new scholarship; intake year, dates and majors for a date change). **Save and publish** applies your edit. **Save changes, review later** keeps it in the queue. The crawler's original values and the list of fields you changed are kept on the proposal for audit. A date you edit is recorded as set by an admin.
 - **Reports of wrong or outdated info**: press **Edit and republish** to open the live scholarship with its yearly cycles, change what the report points at, and save. Saving republishes it, marks it verified (you can untick that) and resolves the report. You can also take it offline while you check, remove a wrong cycle, or resolve other open reports about the same scholarship at once. **Dismiss** asks you to confirm first and is only for reports where the listing is already correct.
 
+## Workflows
+
+Two workflows run in GitHub Actions. Their names start with the area, so the list groups them, and each run's title says what started it.
+
+| Workflow | Runs | Run titles look like |
+|---|---|---|
+| **Deploy: site to GitHub Pages** | On every push to `main`, or by hand. Tests, builds and publishes the site. Never touches the database. | `Deploy: push to main`, `Deploy: manual run by <user>` |
+| **Crawler: scholarship sources** | Every Monday 03:00 UTC, or by hand with a mode (`check`, `seed`, `registry`) and an optional dry run. Queues findings for admin review. Never publishes. | `Crawler: weekly check`, `Crawler: registry run (dry run, writes nothing) by <user>` |
+
 ## Deploy
 
 1. Supabase: set the Site URL and add `https://<your site>/?admin=1` to the redirect URLs.
