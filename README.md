@@ -48,6 +48,9 @@ Add `--dry` to change nothing and `--debug` to see why candidates were dropped. 
 
 Open `/?admin=1`, sign in with an admin email link, then review proposed changes, reports, suggestions and failed sources. Check each new scholarship's country and funding before approving.
 
+- **Proposed changes**: press **Edit first** to correct anything the crawler got wrong (name, provider, country, degree, fields, funding, description and link for a new scholarship; intake year, dates and majors for a date change). **Save and publish** applies your edit. **Save changes, review later** keeps it in the queue. The crawler's original values and the list of fields you changed are kept on the proposal for audit. A date you edit is recorded as set by an admin.
+- **Reports of wrong or outdated info**: press **Edit and republish** to open the live scholarship with its yearly cycles, change what the report points at, and save. Saving republishes it, marks it verified (you can untick that) and resolves the report. You can also take it offline while you check, remove a wrong cycle, or resolve other open reports about the same scholarship at once. **Dismiss** asks you to confirm first and is only for reports where the listing is already correct.
+
 ## Deploy
 
 1. Supabase: set the Site URL and add `https://<your site>/?admin=1` to the redirect URLs.
