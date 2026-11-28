@@ -1,4 +1,15 @@
-name: Check scholarship sources
+# Crawler: keeps the scholarship data current. It never publishes anything itself.
+#
+# Every Monday 03:00 UTC it reads the official pages we watch, asks Gemini for deadlines, majors and new
+# scholarships, and queues each finding in the admin review queue (pending_changes). An admin approves or
+# edits it on the site's admin page before it goes live. It can also be started by hand with a mode:
+#   check     watch the known pages and list pages (what the weekly run does)
+#   seed      ask the model for well-known scholarships per country and keep those their own page confirms
+#   registry  read the official pages in scripts/source-registry.json and queue the new ones
+#
+# Needs repository secrets SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and GEMINI_API_KEY.
+name: "Crawler: scholarship sources"
+run-name: "Crawler: ${{ github.event_name == 'schedule' && 'weekly check' || format('{0} run{1} by {2}', inputs.mode, inputs.dry_run && ' (dry run, writes nothing)' || '', github.actor) }}"
 
 on:
   schedule:
@@ -6,16 +17,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = watch known pages. seed = ask the model for scholarships per country and verify each on its own page. registry = read the official pages in scripts/source-registry.json"
+        description: "What to run. check = watch the known pages. seed = ask the model for scholarships per country and keep those their own page confirms. registry = read the official pages in scripts/source-registry.json."
         type: choice
         options: [check, seed, registry]
         default: check
       countries:
-        description: "Seed only: comma-separated countries (empty = all)"
+        description: "Seed mode only: countries to seed, comma-separated (empty = all countries)"
         type: string
         default: ""
       dry_run:
-        description: "Report only, write nothing"
+        description: "Dry run: read pages and report what would be queued, but write nothing to the database"
         type: boolean
         default: false
 
